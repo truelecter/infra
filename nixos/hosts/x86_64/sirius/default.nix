@@ -10,6 +10,7 @@
       profiles.nixos.fs.zfs
       ./hardware-configuration.nix
       ./wifi.nix
+      ./wifi-watchdog.nix
       ./network-switch.nix
       ./3dprint
       ./home-assistant
