@@ -1,4 +1,5 @@
 {
+  lib,
   pkgs,
   profiles,
   config,
@@ -27,6 +28,15 @@
             diskSize = 100 * 1024;
             memorySize = 12 * 1024;
           };
+
+          # nix-builder-vm binds the forward to 127.0.0.1; CI reaches it over Tailscale.
+          forwardPorts = lib.mkForce [
+            {
+              from = "host";
+              guest.port = 22;
+              host.port = catalog.hosts.tl-mm4.linuxBuilder.sshPort;
+            }
+          ];
         };
 
         # QEMU user networking NATs every forwarded connection to one source,
