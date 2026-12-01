@@ -1,6 +1,10 @@
 {
-  perSystem = {pkgs, ...}: {
-    files.file.".github/settings.yml".source = (pkgs.formats.yaml {}).generate "settings.yml" {
+  perSystem = {
+    pkgs,
+    generatedFile,
+    ...
+  }: {
+    files.file.".github/settings.yml".source = generatedFile "shell/files/github-settings.nix" (pkgs.formats.yaml {}) "settings.yml" {
       repository = {
         name = "infra";
         description = "My Nix-managed stuff configuration";

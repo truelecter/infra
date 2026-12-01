@@ -1,3 +1,6 @@
+# Generated from shell/files/github-settings.nix by write-files; do not edit.
+%YAML 1.1
+---
 branches:
 - name: master
   protection:
@@ -22,5 +25,4 @@ repository:
   has_wiki: false
   name: infra
   private: false
-  topics: nix, nixos, nix-darwin, flake-parts, flake, flakes, nix-flake, nix-flakes,
-    haumea, deploy-rs
+  topics: nix, nixos, nix-darwin, flake-parts, flake, flakes, nix-flake, nix-flakes, haumea, deploy-rs

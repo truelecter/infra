@@ -26,8 +26,12 @@
       (builtins.filter (name: !(builtins.elem name ignoreParts)))
     ];
 in {
-  perSystem = {pkgs, ...}: {
-    files.file.".conform.yaml".source = (pkgs.formats.yaml {}).generate "conform.yaml" {
+  perSystem = {
+    pkgs,
+    generatedFile,
+    ...
+  }: {
+    files.file.".conform.yaml".source = generatedFile "shell/files/conform.nix" (pkgs.formats.yaml {}) "conform.yaml" {
       policies = [
         {
           type = "commit";

@@ -1,3 +1,6 @@
+# Generated from shell/files/conform.nix by write-files; do not edit.
+%YAML 1.1
+---
 policies:
 - spec:
     body:

@@ -4,6 +4,7 @@
   perSystem = {
     lib,
     pkgs,
+    generatedFile,
     ...
   }: let
     inherit (self) catalog;
@@ -13,7 +14,7 @@
     substituters = caches.substituters ++ ["https://cache.nixos.org/"];
     trustedKeys = ["cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="] ++ caches.trusted-public-keys;
   in {
-    files.file.".github/actions/prepare-build-environment/action.yml".source = (pkgs.formats.yaml {}).generate "action.yml" {
+    files.file.".github/actions/prepare-build-environment/action.yml".source = generatedFile "shell/files/github-actions.nix" (pkgs.formats.yaml {}) "action.yml" {
       name = "Prepare build environment";
       description = "Install Determinate Nix, Attic client, and configure Attic cache for CI";
 

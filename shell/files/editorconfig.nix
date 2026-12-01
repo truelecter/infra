@@ -1,6 +1,10 @@
 {
-  perSystem = {pkgs, ...}: {
-    files.file.".editorconfig".source = (pkgs.formats.iniWithGlobalSection {}).generate "editorconfig" {
+  perSystem = {
+    pkgs,
+    generatedFile,
+    ...
+  }: {
+    files.file.".editorconfig".source = generatedFile "shell/files/editorconfig.nix" (pkgs.formats.iniWithGlobalSection {}) "editorconfig" {
       globalSection.root = true;
       sections = {
         "*" = {
