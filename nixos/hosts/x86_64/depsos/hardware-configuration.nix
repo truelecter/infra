@@ -57,7 +57,7 @@
   };
 
   virtualisation = {
-    containers.storage.settings.storage.graphroot = "/srv/containsers/storage";
+    containers.storage.rootful.settings.storage.graphroot = "/srv/containsers/storage";
 
     vmware.guest = {
       enable = true;

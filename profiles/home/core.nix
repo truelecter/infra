@@ -21,6 +21,8 @@
   catppuccin = {
     flavor = "mocha";
     enable = true;
+    autoEnable = true;
     vscode.profiles.default.icons.enable = false;
+    cursor.profiles.default.icons.enable = false;
   };
 }

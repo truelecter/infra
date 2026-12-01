@@ -4,11 +4,11 @@
   # nixpkgs & home-manager
   inputs = {
     latest.url = "github:nixos/nixpkgs/nixpkgs-unstable";
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixos.follows = "nixpkgs";
 
     darwin = {
-      url = "github:LnL7/nix-darwin/nix-darwin-26.05";
+      url = "github:LnL7/nix-darwin/nix-darwin-26.11";
       inputs = {
         nixpkgs.follows = "nixos";
       };
@@ -42,7 +42,7 @@
     };
 
     home = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs = {
         nixpkgs.follows = "nixos";
       };
@@ -233,7 +233,7 @@
     };
 
     catppuccin = {
-      url = "github:catppuccin/nix/release-26.05";
+      url = "github:catppuccin/nix/release-26.11";
       inputs = {
         nixpkgs.follows = "nixpkgs";
       };

@@ -55,9 +55,7 @@
     max-free = 500 * MB;
   };
 
-  services.journald.extraConfig = ''
-    SystemMaxUse=512M
-  '';
+  services.journald.settings.Journal.SystemMaxUse = "512M";
 
   systemd.services.NetworkManager-wait-online.enable = false;
   services.openssh.ports = [22 catalog.hosts.depsos.ssh.port];

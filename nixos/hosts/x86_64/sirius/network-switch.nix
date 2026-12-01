@@ -17,9 +17,9 @@ in {
   networking.useDHCP = false;
 
   # mDNS is link-local: repeat it between the router's half and this one.
-  services.avahi = {
-    reflector = true;
-    allowInterfaces = [wifiInterface bridge];
+  services.avahi.settings = {
+    reflector.enable-reflector = true;
+    server.allow-interfaces = [wifiInterface bridge];
   };
 
   systemd = {
@@ -111,6 +111,8 @@ in {
             # The router serves DHCP for this half too (terranix/routeros.nix).
             DHCPServer = true;
           };
+          # Deprecated since systemd 261, but its replacement DHCPRelay= won't relay
+          # for an uplink with a DHCPv4 client (wifi-ext), so it stays until that is static.
           dhcpServerConfig.RelayTarget = router;
           routes = [
             {

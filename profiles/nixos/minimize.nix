@@ -31,9 +31,7 @@
 
   boot.initrd.includeDefaultModules = lib.mkDefault false;
 
-  services.journald.extraConfig = ''
-    SystemMaxUse=128M
-  '';
+  services.journald.settings.Journal.SystemMaxUse = "128M";
 
   nix.settings = {
     keep-outputs = false;
