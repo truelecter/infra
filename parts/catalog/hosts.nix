@@ -13,7 +13,7 @@
 
     nas = {
       description = "NAS with some multimedia stuff";
-      nixpkgs = "latest";
+      # nixpkgs = "latest";
       net.x290 = {
         ip = "10.3.0.132";
         mac = "f4:b5:20:45:4d:2e";
