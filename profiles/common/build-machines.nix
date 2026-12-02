@@ -66,7 +66,8 @@ in {
             "nixos-test"
             "benchmark"
           ]
-          ++ lib.optional (config.networking.hostName == "tl-wsl") "big-parallel";
+          # do not build delegate big-parallel when on powerful wsl host
+          ++ lib.optional (config.networking.hostName != "tl-wsl") "big-parallel";
       }
     ];
   };
