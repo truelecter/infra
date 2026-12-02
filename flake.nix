@@ -243,9 +243,7 @@
       url = "github:0xc000022070/zen-browser-flake";
       inputs = {
         nixpkgs.follows = "nixpkgs";
-        # Its Home Manager module builds on home-manager master's mkFirefoxModule: the release
-        # one cannot install the signed (unwrapped) macOS app.
-        home-manager.follows = "home-unstable";
+        home-manager.follows = "home";
       };
     };
 

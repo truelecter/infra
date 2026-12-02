@@ -1276,7 +1276,7 @@
     "zen-browser": {
       "inputs": {
         "home-manager": [
-          "home-unstable"
+          "home"
         ],
         "nixpkgs": [
           "nixpkgs"
