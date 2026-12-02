@@ -10,8 +10,10 @@
   # The mt7927 module installs under extra/mt76 and extra/bluetooth.
   # buildEnv turns each of those into one directory symlink, and depmod
   # does not walk those, so the in-tree mt7925e (no 14c3:7927 alias) is
-  # what gets loaded. Flatten every .ko into updates/ as a file symlink.
+  # what gets loaded. Copy every .ko into updates/ as a file.
   # depmod searches updates/ before kernel/, so this outranks the in-tree module.
+  # The kernel's module aggregator needs a <module>.ko.cer next to each external
+  # module; mt7927's manual install skips kbuild's signing, so sign the copies here.
   # https://github.com/cmspam/mt7927-nixos/issues/5
   mt7927Prio = let
     upstream = inputs.mt7927.nixosModules.default {inherit config lib pkgs;};
@@ -22,13 +24,18 @@
   in
     map (
       pkg:
-        lib.hiPrio (pkgs.runCommand "mt7927-prio-${pkg.pname or pkg.name}" {modules = pkg;} ''
-          ver=$(cd "$modules/lib/modules" && ls -d *)
-          dest="$out/lib/modules/$ver/updates"
-          mkdir -p "$dest"
-          find "$modules/lib/modules/$ver" \( -name '*.ko' -o -name '*.ko.xz' \) -exec \
-            sh -c 'ln -s "$1" "$2/$(basename "$1")"' _ {} "$dest" \;
-        '')
+        lib.hiPrio (pkgs.runCommand "mt7927-prio-${pkg.pname or pkg.name}" {
+            modules = pkg;
+            nativeBuildInputs = [pkgs.buildPackages.kmodigest];
+          } ''
+            ver=$(cd "$modules/lib/modules" && ls -d *)
+            dest="$out/lib/modules/$ver/updates"
+            mkdir -p "$dest"
+            find "$modules/lib/modules/$ver" -name '*.ko' -exec install -m644 -t "$dest" {} +
+            for ko in "$dest"/*.ko; do
+              kmodigest "$ko"
+            done
+          '')
     )
     moduleConfig.boot.extraModulePackages;
 in {
