@@ -514,11 +514,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1796124739,
-        "narHash": "sha256-kTVIqcCQXLzQS2WekZXeWQtrApbia6fyZDUyQrm9o8w=",
+        "lastModified": 1796171498,
+        "narHash": "sha256-N2vd8HCkHN9pUe/jEuCvv/GoaW1DUcN5/pYjGZFcA8s=",
         "owner": "truelecter",
         "repo": "klipper.nix",
-        "rev": "ba3c73cf9a253696e0d35e6f7236f4f369005612",
+        "rev": "7ed4dd368abe40f3a83b86a962590a176ac07570",
         "type": "github"
       },
       "original": {
@@ -803,11 +803,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795222243,
-        "narHash": "sha256-CAtdwDah5Rb1+IfDT7Nj5gmkgiWrPQoeeW/hNdg4xDs=",
+        "lastModified": 1795964093,
+        "narHash": "sha256-Yc3iRl+3qGWlb3R6t43tX5ifHOpm/UuG38WBO1V2+2E=",
         "owner": "nvmd",
         "repo": "nixos-raspberrypi",
-        "rev": "5890531655150303aa137aa57ce61baaced9e5db",
+        "rev": "82f80ecc62a8ada7b1e4b3f9f9de38e79b2b9523",
         "type": "github"
       },
       "original": {
