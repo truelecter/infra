@@ -15,8 +15,8 @@
     src = pkgs.fetchFromGitHub {
       owner = "michaelhthomas";
       repo = "seerr";
-      rev = "2e523125e8e7262af44309c70db20fe2d7ca28a3";
-      sha256 = "sha256-k8qWhsSBnQXfGk/xEmb2+4tlw6xY8viwWzEQUBxtrNs=";
+      rev = "0aa680565233bcfd67bfa4bce5b12f9f89f134da";
+      sha256 = "sha256-VZN6C02nVuF6tunTLQhDYF+nYS99jZlP/uywXRdkwZ4=";
     };
 
     pname = "seerr";
@@ -29,7 +29,7 @@
     pnpmDeps = pkgs.fetchPnpmDeps {
       inherit pname version src pnpm;
       fetcherVersion = 3;
-      hash = "sha256-bfdmNLBypcoJ79/lMRSgRKSIddQJJohcn3/dL21edog=";
+      hash = "sha256-gqjz0DM0VYdFKTkoKPG9fjAwZlKeQZS1GB4wwUcwZ9M=";
     };
   });
 
