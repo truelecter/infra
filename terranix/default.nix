@@ -37,6 +37,10 @@
             ROS_PASSWORD=$(jq -r .routeros_password <<<"$secrets")
             TF_VAR_wifi_passphrase=$(sops -d --extract '["wireless290Pw"]' ../../secrets/wifi.yaml)
             export TF_VAR_state_passphrase TF_VAR_public_ips TF_VAR_private_macs TAILSCALE_API_KEY CLOUDFLARE_API_TOKEN ROS_PASSWORD TF_VAR_wifi_passphrase
+            # Providers come from nixpkgs; a lock from an older build fails checksums.
+            if [ "''${1-}" = init ]; then
+              rm -f .terraform.lock.hcl
+            fi
           '';
         };
 
