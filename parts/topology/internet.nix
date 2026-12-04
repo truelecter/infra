@@ -3,7 +3,7 @@
 in {
   nodes.internet = mkInternet {
     connections = [
-      (mkConnection "x290-router" "ether1")
+      (mkConnection "x290-router" "ether2")
       (mkConnection "depsos-dmz" "inet")
     ];
   };

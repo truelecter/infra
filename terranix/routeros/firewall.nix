@@ -6,7 +6,7 @@
 
   interfaceLists = {
     LAN = ["bridge"];
-    WAN = ["ether1"];
+    WAN = ["ether2"];
   };
 
   established = {

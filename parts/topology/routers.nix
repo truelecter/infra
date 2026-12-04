@@ -9,17 +9,17 @@ in {
     x290-router = mkRouter "Mikrotik router" {
       info = "Mikrotik hAP ax3";
       interfaceGroups = [
-        ["ether1"]
+        ["ether2"]
         [
           "bridge"
-          "ether3"
+          "ether1"
           "wifi1"
           "wifi2"
         ]
       ];
 
-      # WAN, DHCP from the ISP.
-      interfaces.ether1.addresses = ["DHCP"];
+      # WAN, DHCP from the ISP. ether1 is free for PoE-out to the AP.
+      interfaces.ether2.addresses = ["DHCP"];
 
       interfaces.bridge = {
         addresses = [catalog.devices.x290-router.net.x290.ip];
@@ -61,7 +61,7 @@ in {
       interfaces.wifi2.type = "wifi";
 
       connections = {
-        ether1 = mkConnection "x290-router" "ether3";
+        ether1 = mkConnection "x290-router" "ether1";
         wifi1 = mkConnection "sirius" "wifi-ext";
       };
     };

@@ -12,7 +12,7 @@
       provider = {};
       # Set by an older RouterOS; new bridges default to long.
       bridge.port_cost_mode = "short";
-      ports = ["ether2" "ether3" "ether4" "ether5" "wifi1" "wifi2"];
+      ports = ["ether1" "ether3" "ether4" "ether5" "wifi1" "wifi2"];
     };
     # The AP bridges its uplink too.
     x290-ap = {
@@ -44,8 +44,8 @@ in {
     });
 
     # Only the resolvers in routeros_ip_dns, not the ISP's.
-    routeros_ip_dhcp_client.x290_router_ether1 = {
-      interface = "ether1";
+    routeros_ip_dhcp_client.x290_router_ether2 = {
+      interface = "ether2";
       use_peer_dns = false;
     };
 
