@@ -34,19 +34,6 @@
 
   boot.kernelParams = ["console=serial0,115200n8" "console=tty1"];
 
-  # glibc's arm64 UAPI headers (linux-headers 7.3+) use __u128, which tools/ in the
-  # 6.18.64 vendor kernel lacks. Drop once the vendor kernel is 6.18.65+, which has it.
-  boot.kernelPatches = [
-    rec {
-      name = "tools-add-128-bit-integer-types-for-aarch64";
-      patch = pkgs.fetchpatch {
-        name = name + ".patch";
-        url = "https://github.com/torvalds/linux/commit/10a47fb67340bca274276faf855d7d460afd9a7a.patch";
-        hash = "sha256-w6ZnvodW2kS3bqtZVvVN5qDt1Zc7fJvnywki3MBsER0=";
-      };
-    }
-  ];
-
   hardware.enableRedistributableFirmware = true;
 
   # ensure these groups used by udev rules exist
