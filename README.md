@@ -110,10 +110,9 @@ Entering the shell writes the config files generated from Nix (`.editorconfig`, 
 
 ### Repo management
 
-- [numtide/devshell](https://github.com/numtide/devshell) - Shell environment for all the tools for this flake.
+- [numtide/devshell](https://github.com/numtide/devshell) - Shell environment for all the tools for this flake, and the git hooks.
 - [mightyiam/files](https://github.com/mightyiam/files) - Repo config files generated from Nix.
 - [numtide/treefmt-nix](https://github.com/numtide/treefmt-nix) - Formatters for `nix fmt` and the pre-commit hook.
-- [cachix/git-hooks.nix](https://github.com/cachix/git-hooks.nix) - Git hooks, run with prek.
 - [berberman/nvfetcher](https://github.com/berberman/nvfetcher) - Source version management.
 
 ### Libraries

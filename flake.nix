@@ -91,13 +91,6 @@
       };
     };
 
-    git-hooks = {
-      url = "github:cachix/git-hooks.nix";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-      };
-    };
-
     # Its flake is for development only; shell/files imports `flake-module.nix` directly.
     files = {
       url = "github:mightyiam/files";

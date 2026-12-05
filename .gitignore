@@ -4,7 +4,3 @@ result
 .cache
 .local
 .bin
-
-# git-hooks.nix: linked on shell entry
-/.pre-commit-config.yaml
-
