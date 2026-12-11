@@ -17,11 +17,11 @@
         "paseo": "paseo"
       },
       "locked": {
-        "lastModified": 1796450607,
-        "narHash": "sha256-m2yKEwzrA8rsBgOWmTs6kAYvsB4qmrrk8TqGXPqNADE=",
+        "lastModified": 1796903742,
+        "narHash": "sha256-711Gbsxi4nIJ+WjHqoWiGknjhfIGv9ybACuWidzWjAE=",
         "owner": "truelecter",
         "repo": "ai.nix",
-        "rev": "f8edc82d30e93d130073a115a5bde1fd77046261",
+        "rev": "eff69766d83a955f000070d7f70e77d325eb8c21",
         "type": "github"
       },
       "original": {
@@ -889,11 +889,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796385945,
-        "narHash": "sha256-9bVyA+WWXeH8xYcsrBXvkben4kINoF8A1ZkJ08TTL+c=",
+        "lastModified": 1796902197,
+        "narHash": "sha256-TRereoRSzTUzTo76sFUecvZmJ4ZHaRACjZgDmEoRjcA=",
         "owner": "truelecter",
         "repo": "paseo",
-        "rev": "3c0d50865dd6ddb83573624c698cbaebf81c71e4",
+        "rev": "e513d87f7d6d6b4c08e8a41559797ef225fe23e6",
         "type": "github"
       },
       "original": {
