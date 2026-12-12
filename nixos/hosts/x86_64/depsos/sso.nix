@@ -19,7 +19,7 @@ in {
       kTLS = true;
 
       locations."/" = {
-        proxyPass = "https://localhost:${toString kanidmPort}/";
+        proxyPass = "https://127.0.0.1:${toString kanidmPort}/";
 
         # Until proper checks maybe because why not?
         extraConfig = ''
@@ -30,7 +30,7 @@ in {
   };
 
   services.kanidm = {
-    package = pkgs.kanidmWithSecretProvisioning_1_11;
+    package = pkgs.kanidmWithSecretProvisioning_1_12;
 
     client = {
       enable = true;
