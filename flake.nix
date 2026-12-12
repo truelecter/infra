@@ -117,7 +117,7 @@
     };
 
     deploy-rs = {
-      url = "github:serokell/deploy-rs/refs/pull/404/merge";
+      url = "github:serokell/deploy-rs";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         utils.follows = "flake-utils";
