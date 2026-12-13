@@ -20,7 +20,7 @@ in {
         kTLS = true;
 
         locations."/" = {
-          proxyPass = "http://localhost:${atticPort}/";
+          proxyPass = "http://127.0.0.1:${atticPort}/";
         };
 
         extraConfig = ''

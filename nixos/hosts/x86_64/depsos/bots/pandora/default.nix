@@ -21,7 +21,7 @@ in {
       default = true;
 
       locations."/" = {
-        proxyPass = "http://localhost:${web-container-port}/";
+        proxyPass = "http://127.0.0.1:${web-container-port}/";
       };
     };
   };

@@ -8,10 +8,10 @@
 {
   hls-js = {
     pname = "hls-js";
-    version = "v1.7.4";
+    version = "v1.7.5";
     src = fetchurl {
-      url = "https://github.com/video-dev/hls.js/releases/download/v1.7.4/release.zip";
-      sha256 = "sha256-kzl4zo7FW4AhbCRHsi1cIsOIoIZhK4jug4Kz9wvYAWU=";
+      url = "https://github.com/video-dev/hls.js/releases/download/v1.7.5/release.zip";
+      sha256 = "sha256-1USb+iUM2NMa6eZMwfFfcKljqvbAsagBhHfGvazyKmU=";
     };
   };
   libcamera = {
@@ -28,15 +28,15 @@
   };
   libcamera-apps = {
     pname = "libcamera-apps";
-    version = "fb3d23ffed8b4470485a8ebb4ed7d7e72196043e";
+    version = "17b982d57237f209044b92907896893a10b57a3c";
     src = fetchFromGitHub {
       owner = "raspberrypi";
       repo = "libcamera-apps";
-      rev = "fb3d23ffed8b4470485a8ebb4ed7d7e72196043e";
+      rev = "17b982d57237f209044b92907896893a10b57a3c";
       fetchSubmodules = false;
-      sha256 = "sha256-7uK56bykqQRXO47gjYzboAm7ElPmVt2dIE+tHAHLqT8=";
+      sha256 = "sha256-b7LMF9MQsS2HcguFTZRM3Oa4KX6xRAgQTwFsVnVgHN0=";
     };
-    date = "2026-11-26";
+    date = "2026-12-11";
   };
   mediamtx = {
     pname = "mediamtx";
