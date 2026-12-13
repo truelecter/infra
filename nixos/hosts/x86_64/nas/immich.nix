@@ -10,6 +10,20 @@
   kanidmDomain = catalog.services.kanidm.fqdn;
   mediaLocation = "/mnt/photos";
 in {
+  # openexr, a test-only dependency of pillow-jxl-plugin, fails to build on 26.11.
+  # TODO: drop once https://github.com/NixOS/nixpkgs/pull/601466 lands.
+  nixpkgs.overlays = [
+    (final: prev: {
+      pythonPackagesExtensions =
+        prev.pythonPackagesExtensions
+        ++ [
+          (pyFinal: pyPrev: {
+            pillow-jxl-plugin = pyPrev.pillow-jxl-plugin.overridePythonAttrs {doCheck = false;};
+          })
+        ];
+    })
+  ];
+
   fileSystems.${mediaLocation} = {
     device = "tank/photos";
     fsType = "zfs";
