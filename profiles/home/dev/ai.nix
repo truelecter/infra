@@ -242,6 +242,7 @@ in {
     };
 
     plugins = {
+      agent-history = {};
       backlog = {};
       beautiful-chat = {};
       catppuccin-mocha = {};
