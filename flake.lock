@@ -17,11 +17,11 @@
         "paseo": "paseo"
       },
       "locked": {
-        "lastModified": 1797259018,
-        "narHash": "sha256-Rp54EtZQiU1ZEYwr+ayE/EdmFCjMcKF8UU05U5CqCA4=",
+        "lastModified": 1797295914,
+        "narHash": "sha256-hXLMFtMj9/rLbUmwNYSxGtCEKa7znnJBDfSZRswbRkQ=",
         "owner": "truelecter",
         "repo": "ai.nix",
-        "rev": "9c143ecfe783f3469b46b2556060cc5aca1d7fc3",
+        "rev": "57291bbfb7ae09d6855d76c35dc98ab68e341590",
         "type": "github"
       },
       "original": {
