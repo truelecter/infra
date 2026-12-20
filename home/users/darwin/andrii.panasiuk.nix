@@ -12,7 +12,7 @@
   opus55 = bedrock "anthropic.claude-opus-5-5";
   opus48 = bedrock "anthropic.claude-opus-4-8";
   sonnet55 = bedrock "anthropic.claude-sonnet-5-5";
-  fable51 = bedrock "anthropic.claude-fable-5-1";
+  fable52 = bedrock "anthropic.claude-fable-5-2";
   gpt6 = name: bedrock "openai.gpt-6-${name}";
 in {
   imports = [
@@ -35,8 +35,8 @@ in {
           commit = gpt6 "luna" "low";
           review = gpt6 "astra" "high";
           secreview = gpt6 "sol" "high";
-          frontier = fable51 "high";
-          deep-research = fable51 "max";
+          frontier = fable52 "high";
+          deep-research = fable52 "max";
           gsd-deep = opus55 "xhigh";
           gsd-heavy = opus55 "high";
           gsd-exec = opus55 "medium";
@@ -84,6 +84,5 @@ in {
     "/System/Applications/Mail.app"
     "/System/Applications/Calendar.app"
     "/Applications/Cisco/Cisco Secure Client.app"
-    "/Applications/OpenVPN Connect/OpenVPN Connect.app"
   ];
 }
