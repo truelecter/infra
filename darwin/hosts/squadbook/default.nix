@@ -31,6 +31,10 @@
     ];
   };
 
+  homebrew.casks = [
+    "tunnelblick"
+  ];
+
   ids.gids.nixbld = 350;
 
   system.stateVersion = 4;
