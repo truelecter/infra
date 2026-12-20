@@ -77,7 +77,7 @@
 
     squadbook = {
       description = "Main workstation";
-      net.tailscale.ip = "100.105.108.54";
+      net.tailscale.ip = "100.115.237.112";
     };
 
     tl-mm4 = {
