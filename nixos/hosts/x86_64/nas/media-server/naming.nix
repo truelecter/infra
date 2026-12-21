@@ -12,7 +12,8 @@
   jq = lib.getExe pkgs.jq;
 
   mkNamingService = serviceName: renameField: let
-    cfg = config.nixflix.${serviceName}.config;
+    service = config.nixflix.${serviceName};
+    cfg = service.config;
     mkWaitForApiScript = import "${inputs.nixflix}/modules/arr-common/mkWaitForApiScript.nix" {inherit lib pkgs;};
   in {
     "${serviceName}-naming" = {
@@ -24,14 +25,14 @@
       serviceConfig = {
         Type = "oneshot";
         RemainAfterExit = true;
-        ExecStartPre = mkWaitForApiScript serviceName cfg;
+        ExecStartPre = mkWaitForApiScript serviceName service;
         LoadCredential = "api-key:${cfg.apiKey._secret}";
       };
 
       script = ''
         set -euo pipefail
 
-        URL="http://127.0.0.1:${toString cfg.hostConfig.port}${cfg.hostConfig.urlBase}/api/${cfg.apiVersion}/config/naming"
+        URL="http://${service.connectionAddress}:${toString cfg.hostConfig.port}${cfg.hostConfig.urlBase}/api/${cfg.apiVersion}/config/naming"
 
         api() {
           ${curl} -sSf -H "X-Api-Key: $(cat "$CREDENTIALS_DIRECTORY/api-key")" -H "Content-Type: application/json" "$@"
