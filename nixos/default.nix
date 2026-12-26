@@ -101,7 +101,7 @@
     arch,
     configuration,
   }: let
-    inherit (inputs) nix-topology ncro mt7927;
+    inherit (inputs) nix-topology ncro;
     system = "${arch}-linux";
 
     isLatest = self.catalog.hosts.${hostname}.nixpkgs == "latest";
@@ -131,7 +131,7 @@
           self.modules.nixos.catppuccin
           nix-topology.nixosModules.default
           ncro.nixosModules.ncro
-          mt7927.nixosModules.default
+          # inputs.mt7927.nixosModules.default
         ]
         ++ [
           profiles.nixos.topology-common

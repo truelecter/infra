@@ -70,12 +70,12 @@
             "name": null,
             "owner": "bluenviron",
             "repo": "mediamtx",
-            "rev": "v1.22.1",
-            "sha256": "sha256-0icmMg6DZWuSYh5ABRs4es+wvLfb05xi9UzKg8czbMI=",
+            "rev": "v1.23.0",
+            "sha256": "sha256-rSQ97lIeAqY5R0hs0+3i8nptFBai3BwQpNpONqJK2Yk=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "v1.22.1"
+        "version": "v1.23.0"
     },
     "mediamtx-rpicamera": {
         "cargoLock": null,

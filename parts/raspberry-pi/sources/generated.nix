@@ -40,13 +40,13 @@
   };
   mediamtx = {
     pname = "mediamtx";
-    version = "v1.22.1";
+    version = "v1.23.0";
     src = fetchFromGitHub {
       owner = "bluenviron";
       repo = "mediamtx";
-      rev = "v1.22.1";
+      rev = "v1.23.0";
       fetchSubmodules = false;
-      sha256 = "sha256-0icmMg6DZWuSYh5ABRs4es+wvLfb05xi9UzKg8czbMI=";
+      sha256 = "sha256-rSQ97lIeAqY5R0hs0+3i8nptFBai3BwQpNpONqJK2Yk=";
     };
   };
   mediamtx-rpicamera = {

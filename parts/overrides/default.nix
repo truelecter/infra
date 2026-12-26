@@ -48,7 +48,6 @@ in {
         android-tools
         vscode
         alejandra
-        nixd
         terraform
         terraform-ls
         kubelogin-oidc

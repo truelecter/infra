@@ -252,6 +252,8 @@
       inputs = {
         nixpkgs.follows = "latest";
         flake-parts.follows = "flake-parts";
+        # bun2nix needs zig 0.15, which doesn't build on darwin with the clang 23 of `latest`.
+        bun2nix.inputs.nixpkgs.follows = "nixpkgs";
       };
     };
 
@@ -267,12 +269,14 @@
       };
     };
 
-    mt7927 = {
-      url = "github:cmspam/mt7927-nixos";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-      };
-    };
+    # Disabled: sirius has no MT7927 card now. Also used in nixos/default.nix and sirius' wifi.nix.
+    # Its v7.4 doesn't build: https://github.com/cmspam/mt7927-nixos/issues/8
+    # mt7927 = {
+    #   url = "github:cmspam/mt7927-nixos";
+    #   inputs = {
+    #     nixpkgs.follows = "nixpkgs";
+    #   };
+    # };
   };
 
   nixConfig = {
