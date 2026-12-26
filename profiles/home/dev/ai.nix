@@ -6,7 +6,6 @@
 }: let
   searxngServer = config.services.searxng.settings.server;
   toolkits = with pkgs; [
-    spec-kit
     openspec
   ];
 
