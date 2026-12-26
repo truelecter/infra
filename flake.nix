@@ -252,6 +252,8 @@
       inputs = {
         nixpkgs.follows = "latest";
         flake-parts.follows = "flake-parts";
+        # bun2nix needs zig 0.15, which doesn't build on darwin with the clang 23 of `latest`.
+        bun2nix.inputs.nixpkgs.follows = "nixpkgs";
       };
     };
 
