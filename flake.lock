@@ -524,22 +524,6 @@
         "type": "github"
       }
     },
-    "mediatek-mt7927-dkms": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797877947,
-        "narHash": "sha256-zuvH1bs8ZL3frOEm3+1KFURC8MwquwmPZMPyU+0bo1w=",
-        "owner": "jetm",
-        "repo": "mediatek-mt7927-dkms",
-        "rev": "947f133f739eb177cfa127f8a962e1f1d919100f",
-        "type": "github"
-      },
-      "original": {
-        "owner": "jetm",
-        "repo": "mediatek-mt7927-dkms",
-        "type": "github"
-      }
-    },
     "mkdocs-catppuccin": {
       "flake": false,
       "locked": {
@@ -553,27 +537,6 @@
       "original": {
         "owner": "ruslanlap",
         "repo": "mkdocs-catppuccin",
-        "type": "github"
-      }
-    },
-    "mt7927": {
-      "inputs": {
-        "mediatek-mt7927-dkms": "mediatek-mt7927-dkms",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798204729,
-        "narHash": "sha256-Jl95liYafa2FjK6JkTu9K8g6yQKT01XSOP7SBNuUpls=",
-        "owner": "cmspam",
-        "repo": "mt7927-nixos",
-        "rev": "6fd36f1c62ea97e039a5f82e063cbdd5fff2e147",
-        "type": "github"
-      },
-      "original": {
-        "owner": "cmspam",
-        "repo": "mt7927-nixos",
         "type": "github"
       }
     },
@@ -972,7 +935,6 @@
         "klipper": "klipper",
         "latest": "latest",
         "llm-agents": "llm-agents",
-        "mt7927": "mt7927",
         "ncro": "ncro",
         "nix-homebrew": "nix-homebrew",
         "nix-topology": "nix-topology",
