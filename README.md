@@ -55,7 +55,7 @@ Some modules and packages come from my separate flakes:
 
 ## Features
 
-Every `.nix` file in `/features` is a flake-parts module that is loaded automatically, except paths starting with `_`. It publishes its part for each class it supports:
+Every `.nix` file in `/features` (the folders only group them) is a flake-parts module that is loaded automatically, except paths starting with `_`. It publishes its part for each class it supports:
 
 ```nix
 {

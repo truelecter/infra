@@ -54,7 +54,7 @@
     ];
   };
 in {
-  # The VM is reached as `mm4-builder` via features/build-machines.nix.
+  # The VM is reached as `mm4-builder` via features/nix/build-machines.nix.
 
   launchd.daemons.darwin-builder = {
     environment = {

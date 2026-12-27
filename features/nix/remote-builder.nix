@@ -16,7 +16,7 @@
           users.${username} =
             {
               openssh.authorizedKeys.keys = [
-                (builtins.readFile ../secrets/ssh/remote-builder.pub)
+                (builtins.readFile ../../secrets/ssh/remote-builder.pub)
               ];
             }
             // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
