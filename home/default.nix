@@ -59,8 +59,17 @@
     server-dev = suites.develop ++ [inputs.nixos-vscode-server.homeModules.default];
   });
 
-  modules = self.homeModules // inputs.ai.homeModules;
-  modulesImportables = lib.attrValues modules;
+  # Option modules every home gets. Features are picked by suites, users and hosts instead.
+  sharedModules = [
+    self.homeModules.catppuccin
+    self.homeModules.duti
+    inputs.ai.homeModules.oh-my-pi
+    inputs.ai.homeModules.paseo
+    inputs.ai.homeModules.searxng
+    self.homeModules.universal-vscode-setup
+    self.homeModules.win-gpg-agent-passtrough
+    self.homeModules.zen-browser
+  ];
 
   mkUser = system: username: userModule: let
     home =
@@ -93,7 +102,7 @@
 
       home-manager = {
         # TODO: move to system config?
-        sharedModules = modulesImportables;
+        inherit sharedModules;
         useUserPackages = true;
         useGlobalPkgs = true;
         backupFileExtension = ".bak";
@@ -145,7 +154,7 @@
       };
 
       modules =
-        modulesImportables
+        sharedModules
         ++ hmSuites.git
         ++ hmSuites.darwin-gui
         ++ [

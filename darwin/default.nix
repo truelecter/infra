@@ -7,21 +7,19 @@
   inherit (self) profiles users;
 
   suites = self.lib.buildSuites profiles (profiles: _suites: {
-    base = with profiles;
-      [
-        common.core
-        common.caches
-        common.fonts
-        common.networking.tailscale
+    base = with profiles; [
+      common.core
+      common.caches
+      common.fonts
+      common.networking.tailscale
 
-        darwin.core
-        darwin.security.pam
-        darwin.security.one-password
-        darwin.messengers
-        darwin.secrets
-        darwin.lan-dns
-      ]
-      ++ builtins.attrValues self.modules.darwin;
+      darwin.core
+      darwin.security.pam
+      darwin.security.one-password
+      darwin.messengers
+      darwin.secrets
+      darwin.lan-dns
+    ];
 
     editors = with profiles; [
       darwin.editors.sublime-text
@@ -88,6 +86,4 @@ in {
     (map mkHost)
     self.lib.merge
   ];
-
-  flake.modules.darwin = {};
 }
