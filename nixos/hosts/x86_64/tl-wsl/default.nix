@@ -2,7 +2,6 @@
   inputs,
   suites,
   features,
-  profiles,
   pkgs,
   lib,
   ...

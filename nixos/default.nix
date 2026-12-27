@@ -4,97 +4,36 @@
   lib,
   ...
 }: let
-  inherit (self) features profiles users;
+  inherit (self) features users;
 
   suites = self.lib.buildSuites (suites: {
     base =
-      (with profiles; [
-        features.nixos.nix-settings
-        features.nixos.shell-basics
-        features.nixos.caches
-        features.nixos.tailscale
-
-        nixos.core
-        nixos.secrets.common
+      (with features.nixos; [
+        base
+        nix-settings
+        shell-basics
+        caches
+        tailscale
+        root-password
       ])
-      ++ (with users.nixos; [
-        truelecter
-      ]);
+      ++ [users.nixos.truelecter];
 
-    _3d-printing = with profiles; [
-      features.nixos.tailscale
-      nixos.faster-linux
-      nixos.minimize
-      nixos.secrets.wifi
+    _3d-printing = with features.nixos; [
+      tailscale
+      faster-linux
+      minimize
+      wifi-secrets
       {imports = [inputs.klipper.nixosModules.default];}
     ];
 
-    klipper-printer = [
-      suites._3d-printing
-      profiles.nixos."3d-printer"
-    ];
+    klipper-printer = suites._3d-printing ++ [features.nixos.printer];
 
-    rockchip = [
-      {imports = [self.modules.nixos.rockchip-with-overlay];}
-    ];
-
-    rpi02 = [
-      profiles.nixos.hardware.sbc.rpi02
-      {
-        imports = [
-          inputs.nixos-hardware.nixosModules.raspberry-pi-3
-          self.modules.nixos.raspberry-pi-overlay
-          self.modules.nixos.nixos-raspberry-pi-overlays
-        ];
-      }
-    ];
-
-    rpi4 = [
-      profiles.nixos.hardware.sbc.rpi4
-      {
-        imports = [
-          inputs.nixos-hardware.nixosModules.raspberry-pi-4
-          self.modules.nixos.raspberry-pi-overlay
-          self.modules.nixos.nixos-raspberry-pi-overlays
-        ];
-      }
-    ];
-
-    cm4 = [
-      profiles.nixos.hardware.sbc.cm4
-      {
-        imports = [
-          inputs.nixos-hardware.nixosModules.raspberry-pi-4
-          self.modules.nixos.raspberry-pi-overlay
-          self.modules.nixos.nixos-raspberry-pi-overlays
-        ];
-      }
-    ];
-
-    minecraft-server = with profiles; [
-      {imports = [inputs.yanms.nixosModules.default];}
-      nixos.secrets.minecraft-servers
-    ];
-
-    wsl = with profiles;
-      [
-        features.nixos.nix-settings
-        features.nixos.shell-basics
-        features.nixos.caches
-        features.nixos.tailscale
-
-        nixos.core
-
-        nixos.wsl.core
-        nixos.wsl.docker
-        nixos.wsl.nvidia
-
-        nixos.secrets.common
-
-        {imports = [inputs.nixos-wsl.nixosModules.wsl];}
-      ]
-      ++ (with users.nixos; [
-        truelecter
+    wsl =
+      suites.base
+      ++ (with features.nixos; [
+        wsl
+        wsl-docker
+        wsl-nvidia
       ]);
   });
 
@@ -122,7 +61,7 @@
   in {
     ${hostname} = nixpkgs.lib.nixosSystem {
       specialArgs = {
-        inherit inputs features profiles suites users;
+        inherit inputs features suites users;
         inherit (self) catalog overlays;
       };
       modules =
@@ -130,14 +69,14 @@
         # ++
         [
           home.nixosModules.home-manager
-          self.modules.nixos.catppuccin
+          features.nixos.catppuccin
           nix-topology.nixosModules.default
           ncro.nixosModules.ncro
           # inputs.mt7927.nixosModules.default
         ]
         ++ [
-          profiles.nixos.topology-common
-          profiles.nixos.mdns
+          features.nixos.topology
+          features.nixos.mdns
           (
             {lib, ...}: {
               topology.extractors = {

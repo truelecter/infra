@@ -1,7 +1,6 @@
 {
   suites,
   features,
-  profiles,
   users,
   ...
 }: {
@@ -10,13 +9,13 @@
       features.nixos.caches
       features.nixos.tailscale
 
-      profiles.nixos.core
-      profiles.nixos.secrets.common
+      features.nixos.base
+      features.nixos.root-password
 
       users.nixos.truelecter
     ]
     ++ suites._3d-printing
-    ++ suites.rpi02
+    ++ [features.nixos.rpi02]
     ++ [
       ./hardware-configuration.nix
       ./camera.nix

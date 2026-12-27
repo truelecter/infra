@@ -1,8 +1,12 @@
-{suites, ...}: {
+{
+  features,
+  suites,
+  ...
+}: {
   imports =
     suites.base
     ++ suites.klipper-printer
-    ++ suites.rpi4
+    ++ [features.nixos.rpi4]
     ++ [
       ./hardware-configuration.nix
       ./camera.nix

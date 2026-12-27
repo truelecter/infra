@@ -2,7 +2,6 @@
   lib,
   pkgs,
   features,
-  profiles,
   config,
   nixpkgs,
   catalog,
@@ -50,7 +49,7 @@
         nix.settings.fsync-store-paths = true;
       }
       features.nixos.remote-builder
-      profiles.nixos.faster-linux
+      features.nixos.faster-linux
       features.nixos.github-actions-builder
     ];
   };

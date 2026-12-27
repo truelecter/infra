@@ -1,7 +1,6 @@
 {
   suites,
   features,
-  profiles,
   inputs,
   catalog,
   ...
@@ -15,11 +14,11 @@ in {
       inputs.self.modules.nixos.nixflix-cleanuparr
 
       features.nixos.remote-builder
-      profiles.nixos.fs.zfs
-      profiles.nixos.https-certificate-issuer
-      profiles.nixos.catalog-vhosts
+      features.nixos.zfs
+      features.nixos.https-certificate-issuer
+      features.nixos.catalog-vhosts
 
-      profiles.nixos.containers.docker
+      features.nixos.podman
 
       ./media-server
 

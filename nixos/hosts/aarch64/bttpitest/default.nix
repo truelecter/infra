@@ -1,4 +1,5 @@
 {
+  features,
   suites,
   overlays,
   ...
@@ -6,7 +7,7 @@
   imports =
     suites._3d-printing
     ++ suites.base
-    ++ suites.rockchip
+    ++ [features.nixos.rockchip-with-overlay]
     ++ [
       ./hardware-configuration.nix
       ./klipper-screen-test.nix

@@ -42,7 +42,6 @@
     ${hostname} = darwin.lib.darwinSystem {
       specialArgs = {
         inherit inputs features suites users;
-        inherit (self) profiles;
         inherit (self) catalog overlays;
       };
       modules =

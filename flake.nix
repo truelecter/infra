@@ -330,8 +330,6 @@
               inherit (config) systems;
             };
 
-          profiles = selfLib.rakeLeaves ./profiles;
-
           # `flake.modules` with keys, so that a module imported twice applies once.
           features =
             lib.mapAttrs (class:

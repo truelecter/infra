@@ -1,13 +1,13 @@
 {
   suites,
-  profiles,
+  features,
   ...
 }: {
   imports =
     suites.base
     ++ suites._3d-printing
     ++ [
-      profiles.nixos.fs.zfs
+      features.nixos.zfs
       ./hardware-configuration.nix
       ./wifi.nix
       ./wifi-watchdog.nix

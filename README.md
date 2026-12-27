@@ -41,7 +41,7 @@ This flake is configured using [flake-parts](https://github.com/hercules-ci/flak
   - `/parts/raspberry-pi` - Raspberry Pi specific configurations
   - `/parts/rockchip` - Rockchip SoC configurations
   - `/parts/k8s` - K3S wrappers and version pinning
-- `/profiles` - Shared system profiles
+- `/features` - Shared configuration, one file or folder per feature (see [Features](#features))
 - `/lib` - Helper functions and utilities
 - `/secrets` - Encrypted secrets (using sops-nix)
 - `/shell` - Development shell configurations
@@ -52,6 +52,22 @@ Some modules and packages come from my separate flakes:
 - [`ai.nix`](https://github.com/truelecter/ai.nix) - AI agent tooling: oh-my-pi and Paseo, their extensions, plugins and Home Manager modules.
 - [`klipper.nix`](https://github.com/truelecter/klipper.nix) - 3D printer stack: Klipper packages and plugins, `services.klipper`, KlipperScreen, camera-streamer.
 - [`yanms.nix`](https://github.com/truelecter/yanms.nix) - Minecraft servers: the `services.yanms` module, modpacks and mod jars.
+
+## Features
+
+Every `.nix` file in `/features` is a flake-parts module that is loaded automatically, except paths starting with `_`. It publishes its part for each class it supports:
+
+```nix
+{
+  flake.modules.darwin.telegram.homebrew.casks = ["telegram-desktop"];
+
+  flake.modules.homeManager.telegram = {pkgs, ...}: {
+    home.packages = [pkgs.telegram-desktop];
+  };
+}
+```
+
+Publishing doesn't enable anything. Suites (`nixos/default.nix`, `darwin/default.nix`, `home/default.nix`), hosts and users import features as `features.<class>.<name>`, for example `features.darwin.telegram`. A feature that needs another one imports it the same way, through `self.features`. Configuration that only one host needs stays in that host's folder.
 
 ## Apply Configurations
 
@@ -81,7 +97,7 @@ deploy --skip-checks '.#<hostname>'
 
 ### Standalone Home Manager
 
-For Macs where nix-darwin is not an option, such as company-managed ones. macOS preferences are Home Manager profiles (`profiles/home/darwin`) shared with the Darwin hosts; anything that needs root (firewall, login window, PAM) stays in `profiles/darwin`. Apps missing from nixpkgs come from Homebrew: install it from <https://brew.sh> before the first switch. Homebrew packages that are not declared get uninstalled.
+For Macs where nix-darwin is not an option, such as company-managed ones. macOS preferences are Home Manager modules shared with the Darwin hosts; anything that needs root (firewall, login window, PAM) is only in the nix-darwin ones. Apps missing from nixpkgs come from Homebrew: install it from <https://brew.sh> before the first switch. Homebrew packages that are not declared get uninstalled.
 
 ```bash
 # First time
