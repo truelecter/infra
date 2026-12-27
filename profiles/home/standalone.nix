@@ -5,15 +5,11 @@
   pkgs,
   flake,
   ...
-}: let
-  fonts = import ../common/_files/fonts.nix {inherit pkgs;};
-in {
+}: {
   programs.home-manager.enable = true;
 
   home = {
-    packages =
-      fonts
-      ++ [pkgs.gnupg];
+    packages = [pkgs.gnupg];
 
     shellAliases = {
       hms = "home-manager switch --flake";

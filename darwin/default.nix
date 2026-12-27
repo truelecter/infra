@@ -11,7 +11,7 @@
       common.core
       features.darwin.shell-basics
       common.caches
-      common.fonts
+      features.darwin.fonts
       common.networking.tailscale
 
       darwin.core
