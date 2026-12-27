@@ -10,7 +10,7 @@ lib.makeExtensible (
 
     importTree = limp ./import-tree.nix;
 
-    buildSuites = profiles: f: lib.mapAttrs (_: lib.flatten) (lib.fix (f profiles));
+    buildSuites = f: lib.mapAttrs (_: lib.flatten) (lib.fix f);
 
     haumea.transformers.defaultAsRoot = _: mod: mod.default or mod;
 

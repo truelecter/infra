@@ -1,5 +1,6 @@
 {
   suites,
+  features,
   profiles,
   users,
   ...
@@ -9,7 +10,7 @@
     ++ suites.editors
     ++ suites.system-preferences
     ++ [
-      profiles.darwin.security.yubikey
+      features.darwin.gpg
 
       profiles.common.remote-builder
       profiles.common.build-machines

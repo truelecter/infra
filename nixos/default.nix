@@ -6,10 +6,10 @@
 }: let
   inherit (self) features profiles users;
 
-  suites = self.lib.buildSuites profiles (profiles: suites: {
+  suites = self.lib.buildSuites (suites: {
     base =
       (with profiles; [
-        common.core
+        features.nixos.nix-settings
         features.nixos.shell-basics
         common.caches
         common.networking.tailscale
@@ -78,7 +78,7 @@
 
     wsl = with profiles;
       [
-        common.core
+        features.nixos.nix-settings
         features.nixos.shell-basics
         common.caches
         common.networking.tailscale

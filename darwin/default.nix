@@ -6,9 +6,9 @@
 }: let
   inherit (self) features profiles users;
 
-  suites = self.lib.buildSuites profiles (profiles: _suites: {
+  suites = self.lib.buildSuites (_suites: {
     base = with profiles; [
-      common.core
+      features.darwin.nix-settings
       features.darwin.shell-basics
       common.caches
       features.darwin.fonts
