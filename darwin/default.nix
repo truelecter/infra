@@ -4,7 +4,7 @@
   lib,
   ...
 }: let
-  inherit (self) profiles users;
+  inherit (self) features profiles users;
 
   suites = self.lib.buildSuites profiles (profiles: _suites: {
     base = with profiles; [
@@ -16,7 +16,7 @@
       darwin.core
       darwin.security.pam
       darwin.security.one-password
-      darwin.messengers
+      features.darwin.telegram
       darwin.secrets
       darwin.lan-dns
     ];
@@ -41,7 +41,7 @@
   in {
     ${hostname} = darwin.lib.darwinSystem {
       specialArgs = {
-        inherit inputs profiles suites users;
+        inherit inputs features profiles suites users;
         inherit (self) catalog overlays;
       };
       modules =

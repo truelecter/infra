@@ -331,36 +331,48 @@
             };
 
           profiles = selfLib.rakeLeaves ./profiles;
+
+          # `flake.modules` with keys, so that a module imported twice applies once.
+          features =
+            lib.mapAttrs (class:
+              lib.mapAttrs (name: module: {
+                key = "features.${class}.${name}";
+                imports = [module];
+              }))
+            self.modules;
+
           nixosModules = self.modules.nixos;
           homeModules = self.modules.homeManager;
         };
 
-        imports = [
-          inputs.flake-parts.flakeModules.modules
+        imports =
+          [
+            inputs.flake-parts.flakeModules.modules
 
-          ./parts/caches.nix
-          ./parts/catalog
-          ./parts/ci.nix
-          ./parts/nixpkgs.nix
-          ./parts/nixflix
-          ./parts/overrides
-          ./parts/raspberry-pi
-          ./parts/rockchip
-          ./parts/deploy-rs.nix
-          ./parts/wsl
-          ./parts/topology
-          ./parts/universal-vscode-setup.nix
-          ./parts/catppuccin.nix
-          ./parts/zen-browser.nix
+            ./parts/caches.nix
+            ./parts/catalog
+            ./parts/ci.nix
+            ./parts/nixpkgs.nix
+            ./parts/nixflix
+            ./parts/overrides
+            ./parts/raspberry-pi
+            ./parts/rockchip
+            ./parts/deploy-rs.nix
+            ./parts/wsl
+            ./parts/topology
+            ./parts/universal-vscode-setup.nix
+            ./parts/catppuccin.nix
+            ./parts/zen-browser.nix
 
-          ./shell
+            ./shell
 
-          ./nixos
-          ./darwin
-          ./home
+            ./nixos
+            ./darwin
+            ./home
 
-          ./terranix
-        ];
+            ./terranix
+          ]
+          ++ selfLib.importTree ./features;
 
         perSystem = {...}: {
           nixpkgs = {

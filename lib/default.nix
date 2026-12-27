@@ -8,6 +8,8 @@ lib.makeExtensible (
   in {
     rakeLeaves = limp ./rake-leaves.nix;
 
+    importTree = limp ./import-tree.nix;
+
     buildSuites = profiles: f: lib.mapAttrs (_: lib.flatten) (lib.fix (f profiles));
 
     haumea.transformers.defaultAsRoot = _: mod: mod.default or mod;
