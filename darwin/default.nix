@@ -21,8 +21,8 @@
       darwin.lan-dns
     ];
 
-    editors = with profiles; [
-      darwin.editors.sublime-text
+    editors = [
+      features.darwin.sublime-text
     ];
 
     system-preferences = with profiles.darwin.system-preferences; [
