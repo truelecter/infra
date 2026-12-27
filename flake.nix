@@ -48,6 +48,14 @@
       };
     };
 
+    # Homebrew for homes without nix-darwin.
+    home-manager-brew = {
+      url = "github:koalalorenzo/home-manager-brew";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+      };
+    };
+
     home-unstable = {
       url = "github:nix-community/home-manager";
       inputs = {

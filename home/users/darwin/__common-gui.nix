@@ -1,27 +1,9 @@
-{username}: {
-  hmSuites,
-  profiles,
-  config,
-  ...
-}: let
-  inherit (config.users.users.${username}) home;
-in {
+{username}: {hmSuites, ...}: {
   home-manager.users.${username} = {
-    imports =
-      hmSuites.git
-      ++ [
-        profiles.home.shell.ghostty
-        profiles.home.darwin.gpg
-        profiles.home.darwin.associations
-        profiles.home.zen
-      ];
+    imports = hmSuites.git ++ hmSuites.darwin-gui;
 
     home.stateVersion = "25.11";
   };
-
-  system.defaults.dock.persistent-others = [];
-
-  system.defaults.screencapture.location = "${home}/Documents/Captures";
 
   users.groups.keys.members = [username];
 

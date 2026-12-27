@@ -29,6 +29,10 @@ lib.mkMerge [
   }
   (
     lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
+      targets.darwin.defaults."com.apple.dock".persistent-apps = lib.mkOrder 110 [
+        "${config.home.homeDirectory}/Applications/Home Manager Apps/Ghostty.app"
+      ];
+
       programs.ghostty = {
         package = pkgs.ghostty-bin;
 

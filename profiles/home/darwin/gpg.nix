@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   ...
@@ -9,7 +10,12 @@
   '';
 in {
   home.file = {
-    ".gnupg/gpg-agent.conf".text = "pinentry-program ${pinentry}\n";
+    # services.gpg-agent writes this file itself; nix-darwin's agent only reads it.
+    ".gnupg/gpg-agent.conf" = lib.mkIf (!config.services.gpg-agent.enable) {
+      text = "pinentry-program ${pinentry}\n";
+    };
     ".gnupg/scdaemon.conf".text = "disable-ccid";
   };
+
+  services.gpg-agent.extraConfig = "pinentry-program ${pinentry}";
 }

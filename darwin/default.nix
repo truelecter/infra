@@ -15,7 +15,6 @@
         common.networking.tailscale
 
         darwin.core
-        darwin.apps.alt-tab
         darwin.security.pam
         darwin.security.one-password
         darwin.messengers
@@ -28,18 +27,9 @@
       darwin.editors.sublime-text
     ];
 
-    games = with profiles; [
-      darwin.games.minecraft
-    ];
-
     system-preferences = with profiles.darwin.system-preferences; [
-      dock
-      finder
       firewall
       general
-      keyboard
-      trackpad
-      other
     ];
   });
 
@@ -73,12 +63,7 @@
               nixpkgs = {
                 hostPlatform = system;
 
-                overlays = [
-                  self.overlays.latest-packages
-                  self.overlays.common-external
-                  inputs.ai.overlays.default
-                  inputs.credential-store-pinentry.overlays.default
-                ];
+                overlays = [self.overlays.darwin];
 
                 config.allowUnfree = true;
               };
@@ -89,6 +74,14 @@
     };
   };
 in {
+  # Shared by the darwin hosts and the standalone homes (home/default.nix).
+  flake.overlays.darwin = lib.composeManyExtensions [
+    self.overlays.latest-packages
+    self.overlays.common-external
+    inputs.ai.overlays.default
+    inputs.credential-store-pinentry.overlays.default
+  ];
+
   flake.darwinConfigurations = lib.pipe ./hosts [
     self.lib.rakeLeaves
     (lib.mapAttrsToList (hostname: configuration: {inherit hostname configuration;}))

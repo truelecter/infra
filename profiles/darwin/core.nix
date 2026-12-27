@@ -1,6 +1,5 @@
 {
   lib,
-  pkgs,
   config,
   inputs,
   ...
@@ -8,32 +7,10 @@
   programs.zsh.enable = true;
 
   environment = {
-    systemPackages = with pkgs; [
-      m-cli
-      terminal-notifier
-      duti
-      iproute2mac
-    ];
-
     # darwinConfig = "${self}/lib/compat";
 
     shellAliases = {
       nrb = "darwin-rebuild switch --flake";
-
-      hide-desktop-icons = "defaults write com.apple.finder CreateDesktop -bool false && killall Finder";
-      show-desktop-icons = "defaults write com.apple.finder CreateDesktop -bool true && killall Finder";
-
-      empty-trash = "sudo rm -frv /Volumes/*/.Trashes; \
-        sudo rm -frv ~/.Trash; \
-        sudo rm -frv /private/var/log/asl/*.asl; \
-        sqlite3 ~/Library/Preferences/com.apple.LaunchServices.QuarantineEventsV* 'delete from LSQuarantineEvent'";
-
-      clear-dns-cache = "sudo dscacheutil -flushcache; \
-        sudo killall -HUP mDNSResponder";
-    };
-
-    variables = {
-      LSCOLORS = "gxfxcxdxcxegedabagccbd";
     };
   };
 
@@ -97,9 +74,6 @@
     taps = [
       "homebrew/core"
       "homebrew/cask"
-    ];
-    casks = [
-      "launchcontrol"
     ];
     # Anything not declared in nix gets uninstalled, app data included.
     onActivation.cleanup = "zap";

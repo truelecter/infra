@@ -1,5 +1,5 @@
 {
-  system.defaults.dock = {
+  targets.darwin.defaults."com.apple.dock" = {
     autohide = true;
     autohide-delay = 0.0;
     autohide-time-modifier = 0.5;
@@ -20,9 +20,12 @@
     tilesize = 60;
     magnification = true;
     largesize = 75;
+    # Hot corners off.
     wvous-bl-corner = 1;
     wvous-br-corner = 1;
     wvous-tl-corner = 1;
     wvous-tr-corner = 1;
+
+    persistent-others = [];
   };
 }

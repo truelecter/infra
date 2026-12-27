@@ -35,6 +35,8 @@ in {
     in {
       inherit
         (pkgs)
+        bettercmdtab
+        launchdeck
         tfenv
         transmissionic-web
         attic-client-chunking

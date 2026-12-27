@@ -2,6 +2,16 @@
 src.github = "6c65726f79/Transmissionic"
 fetch.url = "https://github.com/6c65726f79/Transmissionic/releases/download/$ver/Transmissionic-webui-$ver.zip"
 
+# Release assets carry a build timestamp, so the version is "<tag>/<asset name>".
+[bettercmdtab]
+src.cmd = "curl -fsSL https://api.github.com/repos/rokartur/BetterCmdTab/releases/latest | jq -r '.tag_name + \"/\" + (.assets[].name | select(endswith(\".zip\")) | rtrimstr(\".zip\"))'"
+fetch.url = "https://github.com/rokartur/BetterCmdTab/releases/download/$ver.zip"
+
+[launchdeck]
+src.github = "sderosiaux/launchdeck"
+fetch.github = "sderosiaux/launchdeck"
+cargo_lock = ["Cargo.lock"]
+
 [tfenv]
 src.git = "https://github.com/tfutils/tfenv"
 fetch.github = "tfutils/tfenv"

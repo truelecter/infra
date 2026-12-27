@@ -255,4 +255,10 @@ in {
       workspace-title-sync = {};
     };
   };
+
+  targets.darwin.defaults = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
+    "com.apple.dock".persistent-apps = lib.mkOrder 130 [
+      "${config.home.homeDirectory}/Applications/Home Manager Apps/Paseo.app"
+    ];
+  };
 }

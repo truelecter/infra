@@ -17,6 +17,31 @@
       sha256 = "sha256-ucOLiszacFOE9DqxuOizdhyIW7rLJVC9Yyc6zlanuYM=";
     };
   };
+  bettercmdtab = {
+    pname = "bettercmdtab";
+    version = "26.8/BetterCmdTab-26.8-20261129211504";
+    src = fetchurl {
+      url = "https://github.com/rokartur/BetterCmdTab/releases/download/26.8/BetterCmdTab-26.8-20261129211504.zip";
+      sha256 = "sha256-sLRwEflicJqnQySAT5O7hXLkhtH+lxt9JClhkN7eZeY=";
+    };
+  };
+  launchdeck = {
+    pname = "launchdeck";
+    version = "v0.1.4";
+    src = fetchFromGitHub {
+      owner = "sderosiaux";
+      repo = "launchdeck";
+      rev = "v0.1.4";
+      fetchSubmodules = false;
+      sha256 = "sha256-xFYM3BNDRTVlUIPbdUp9HoJAn8QO8tP3/fzaS27jhm0=";
+    };
+    cargoLock."Cargo.lock" = {
+      lockFile = ./. + "/sha256-xFYM3BNDRTVlUIPbdUp9HoJAn8QO8tP3_fzaS27jhm0=/Cargo.lock";
+      outputHashes = {
+        
+      };
+    };
+  };
   s5cmd = {
     pname = "s5cmd";
     version = "54d6a8a955688f07e5acc40d61f9c42ceac6c33b";

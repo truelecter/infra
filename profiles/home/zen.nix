@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   flake,
@@ -13,6 +14,12 @@ in {
       ProgramArguments = ["/bin/launchctl" "setenv" "MOZ_LEGACY_PROFILES" "1"];
       RunAtLoad = true;
     };
+  };
+
+  targets.darwin.defaults = lib.mkIf isDarwin {
+    "com.apple.dock".persistent-apps = lib.mkOrder 100 [
+      "${config.home.homeDirectory}/Applications/Home Manager Apps/Zen.app"
+    ];
   };
 
   programs.zen-browser = {

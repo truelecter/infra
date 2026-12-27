@@ -358,6 +358,26 @@
         "type": "github"
       }
     },
+    "home-manager-brew": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796224789,
+        "narHash": "sha256-jPL459kFew1hqBJrR31bVslqasPPQxxFKVFnWZxzVkg=",
+        "owner": "koalalorenzo",
+        "repo": "home-manager-brew",
+        "rev": "a2e6a21b4162e434c4e2c630f004c15012c98264",
+        "type": "github"
+      },
+      "original": {
+        "owner": "koalalorenzo",
+        "repo": "home-manager-brew",
+        "type": "github"
+      }
+    },
     "home-unstable": {
       "inputs": {
         "nixpkgs": [
@@ -927,6 +947,7 @@
         "flake-utils": "flake-utils",
         "haumea": "haumea",
         "home": "home",
+        "home-manager-brew": "home-manager-brew",
         "home-unstable": "home-unstable",
         "homebrew-cask": "homebrew-cask",
         "homebrew-core": "homebrew-core",

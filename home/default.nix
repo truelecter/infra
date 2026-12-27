@@ -36,6 +36,15 @@
       git.identity
     ];
 
+    darwin-gui = with profiles.home; [
+      zen
+      shell.ghostty
+      darwin.core
+      darwin.gpg
+      darwin.system-preferences
+      darwin.apps.bettercmdtab
+    ];
+
     workstation = lib.flatten (
       with profiles.home;
         [
@@ -120,7 +129,42 @@
       (map (v: mkUser system v.name v.value))
       self.lib.merge
     ];
+
+  # Homes on Macs without nix-darwin, applied with `home-manager switch --flake .#<name>`.
+  mkStandalone = username: module:
+    inputs.home.lib.homeManagerConfiguration {
+      pkgs = import inputs.nixpkgs {
+        system = "aarch64-darwin";
+        overlays = [self.overlays.darwin];
+        config.allowUnfree = true;
+      };
+
+      extraSpecialArgs = {
+        inherit profiles hmSuites;
+        flake = self;
+      };
+
+      modules =
+        modulesImportables
+        ++ hmSuites.git
+        ++ hmSuites.darwin-gui
+        ++ [
+          inputs.home-manager-brew.homeManagerModules.default
+          profiles.home.standalone
+          profiles.home.darwin.homebrew
+          module
+          {
+            home = {
+              inherit username;
+              homeDirectory = "/Users/${username}";
+              stateVersion = lib.mkDefault "26.11";
+            };
+          }
+        ];
+    };
 in {
+  flake.homeConfigurations = lib.mapAttrs mkStandalone (self.lib.rakeLeaves ./users/standalone);
+
   flake.users = {
     darwin = loadUsers "darwin";
     nixos = loadUsers "nixos";

@@ -20,6 +20,47 @@
         },
         "version": "4732905d3bc405b9206098d12080247fc3cf1963"
     },
+    "bettercmdtab": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "bettercmdtab",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-sLRwEflicJqnQySAT5O7hXLkhtH+lxt9JClhkN7eZeY=",
+            "type": "url",
+            "url": "https://github.com/rokartur/BetterCmdTab/releases/download/26.8/BetterCmdTab-26.8-20261129211504.zip"
+        },
+        "version": "26.8/BetterCmdTab-26.8-20261129211504"
+    },
+    "launchdeck": {
+        "cargoLock": {
+            "Cargo.lock": [
+                "sha256-xFYM3BNDRTVlUIPbdUp9HoJAn8QO8tP3_fzaS27jhm0=/Cargo.lock",
+                {}
+            ]
+        },
+        "date": null,
+        "extract": null,
+        "name": "launchdeck",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "sderosiaux",
+            "repo": "launchdeck",
+            "rev": "v0.1.4",
+            "sha256": "sha256-xFYM3BNDRTVlUIPbdUp9HoJAn8QO8tP3/fzaS27jhm0=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "v0.1.4"
+    },
     "s5cmd": {
         "cargoLock": null,
         "date": "2025-06-13",

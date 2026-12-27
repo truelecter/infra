@@ -8,7 +8,6 @@
     suites.base
     ++ suites.editors
     ++ suites.system-preferences
-    ++ suites.games
     ++ [
       profiles.darwin.security.yubikey
 

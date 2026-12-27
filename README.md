@@ -35,6 +35,7 @@ This flake is configured using [flake-parts](https://github.com/hercules-ci/flak
     - **squadbook** - Main workstation
     - **tl-mm4** - aarch64-darwin and aarch64-linux builder
 - `/home` - Home-manager configurations
+  - `/home/users/standalone` - Homes for Macs without nix-darwin (`homeConfigurations`)
 - `/parts` - flake-parts modules
   - `/parts/catalog` - Host catalog: networks, hosts, external devices, services and domains shared by host configs, deploy-rs, CI, topology and terranix (`nix eval --json .#catalog`)
   - `/parts/raspberry-pi` - Raspberry Pi specific configurations
@@ -76,6 +77,18 @@ darwin-rebuild switch --flake .#<hostname>
 
 # Switch configuration (remote)
 deploy --skip-checks '.#<hostname>'
+```
+
+### Standalone Home Manager
+
+For Macs where nix-darwin is not an option, such as company-managed ones. macOS preferences are Home Manager profiles (`profiles/home/darwin`) shared with the Darwin hosts; anything that needs root (firewall, login window, PAM) stays in `profiles/darwin`. Apps missing from nixpkgs come from Homebrew: install it from <https://brew.sh> before the first switch. Homebrew packages that are not declared get uninstalled.
+
+```bash
+# First time
+nix run github:nix-community/home-manager/release-26.11 -- switch -b bak --flake .#<username>
+
+# Later
+home-manager switch -b bak --flake .#<username>
 ```
 
 ### Cloudflare, Tailscale and MikroTik

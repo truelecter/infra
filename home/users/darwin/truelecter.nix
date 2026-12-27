@@ -1,27 +1,17 @@
 {
   hmSuites,
   sshKeys,
-  config,
   ...
 }: let
   username = "truelecter";
-
-  inherit (config.users.users.${username}) home;
 in {
   imports = [
     (import ./__common-gui.nix {inherit username;})
   ];
 
-  home-manager.users.${username} = {
-    imports = hmSuites.base;
-  };
+  home-manager.users.${username}.imports = hmSuites.base;
 
   users.users.${username} = {
     openssh.authorizedKeys.keys = sshKeys;
   };
-
-  system.defaults.dock.persistent-apps = [
-    "${home}/Applications/Home Manager Apps/Zen.app"
-    "${home}/Applications/Home Manager Apps/Ghostty.app"
-  ];
 }

@@ -32,7 +32,8 @@ in {
     home = {
       packages = [cfg.package];
 
-      activation.setFileAssociations =
+      # The associated apps may come from Homebrew.
+      activation.setFileAssociations = lib.hm.dag.entryAfter ["homebrewBundleInstall"] (
         if cfg.associations != ""
         then ''
           echo "Setting file associations with duti..."
@@ -40,7 +41,8 @@ in {
         ''
         else ''
           echo "No file associations to set with duti..."
-        '';
+        ''
+      );
     };
   };
 }
