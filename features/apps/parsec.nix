@@ -4,7 +4,7 @@
   ...
 }: {
   flake.modules.darwin."apps/parsec" = {
-    imports = [self.features.darwin.macos.homebrew];
+    imports = [self.features.darwin.os.macos.homebrew];
 
     nix-homebrew.taps."otsge/homebrew-keg" = inputs.homebrew-otsge-keg;
 

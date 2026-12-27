@@ -49,7 +49,7 @@
         nix.settings.fsync-store-paths = true;
       }
       features.nixos.nix.remote-builder
-      features.nixos.system.faster-linux
+      features.nixos.os.nixos.faster-linux
       features.nixos.nix.github-actions-builder
     ];
   };

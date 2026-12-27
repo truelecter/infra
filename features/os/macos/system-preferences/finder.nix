@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager."macos/system-preferences" = {
+  flake.modules.homeManager."os/macos/system-preferences" = {
     targets.darwin.defaults."com.apple.finder" = {
       AppleShowAllExtensions = true;
       AppleShowAllFiles = true;

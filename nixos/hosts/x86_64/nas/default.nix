@@ -14,7 +14,7 @@ in {
       inputs.self.modules.nixos.nixflix-cleanuparr
 
       features.nixos.nix.remote-builder
-      features.nixos.system.zfs
+      features.nixos.os.nixos.zfs
       features.nixos.services.https-certificate-issuer
       features.nixos.services.catalog-vhosts
 

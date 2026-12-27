@@ -9,7 +9,7 @@
       features.nixos.nix.caches
       features.nixos.networking.tailscale
 
-      features.nixos.system.base
+      features.nixos.os.nixos.base
       features.nixos.security.root-password
 
       users.nixos.truelecter

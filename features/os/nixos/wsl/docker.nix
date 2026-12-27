@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos."wsl/docker" = {
+  flake.modules.nixos."os/nixos/wsl/docker" = {
     # wsl = {
     #   docker-desktop.enable = true;
     # };

@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos."system/base" = {
+  flake.modules.nixos."os/nixos/base" = {
     lib,
     pkgs,
     ...

@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager."macos/system-preferences" = let
+  flake.modules.homeManager."os/macos/system-preferences" = let
     trackpad = {
       # 0 to enable Silent Clicking, 1 to disable.
       ActuationStrength = 1;

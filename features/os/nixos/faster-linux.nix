@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos."system/faster-linux" = {
+  flake.modules.nixos."os/nixos/faster-linux" = {
     boot.kernelParams = [
       "noibrs"
       "noibpb"

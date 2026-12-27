@@ -26,7 +26,7 @@ in {
 
     # For homes without nix-darwin.
     "apps/sublime-text-standalone".imports = [
-      self.features.homeManager.macos.homebrew
+      self.features.homeManager.os.macos.homebrew
       self.features.homeManager.apps.sublime-text
       cask
     ];

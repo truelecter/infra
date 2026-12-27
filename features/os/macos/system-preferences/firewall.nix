@@ -1,5 +1,5 @@
 {
-  flake.modules.darwin."macos/system-preferences" = {
+  flake.modules.darwin."os/macos/system-preferences" = {
     networking.applicationFirewall = {
       enableStealthMode = true;
       allowSignedApp = false;

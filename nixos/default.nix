@@ -9,7 +9,7 @@
   suites = self.lib.buildSuites (suites: {
     base =
       (with features.nixos; [
-        system.base
+        os.nixos.base
         nix.settings
         shell.basics
         nix.caches
@@ -20,8 +20,8 @@
 
     _3d-printing = with features.nixos; [
       networking.tailscale
-      system.faster-linux
-      system.minimize
+      os.nixos.faster-linux
+      os.nixos.minimize
       security.wifi-secrets
       {imports = [inputs.klipper.nixosModules.default];}
     ];
@@ -31,9 +31,9 @@
     wsl =
       suites.base
       ++ (with features.nixos; [
-        wsl.core
-        wsl.docker
-        wsl.nvidia
+        os.nixos.wsl.core
+        os.nixos.wsl.docker
+        os.nixos.wsl.nvidia
       ]);
   });
 

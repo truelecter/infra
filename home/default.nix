@@ -40,9 +40,9 @@
       apps.zen
       apps.one-password-zen
       shell.ghostty
-      macos.tools
+      os.macos.tools
       security.gpg
-      macos.system-preferences
+      os.macos.system-preferences
       apps.bettercmdtab
     ];
 

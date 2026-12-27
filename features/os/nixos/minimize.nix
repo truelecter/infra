@@ -1,7 +1,7 @@
 # https://discourse.nixos.org/t/how-to-have-a-minimal-nixos/22652/4
 # https://github.com/wucke13/minimal-nixos/blob/main/nixos-modules/embedded/nixos-debloat.nix
 {
-  flake.modules.nixos."system/minimize" = {
+  flake.modules.nixos."os/nixos/minimize" = {
     modulesPath,
     pkgs,
     lib,

@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager."macos/tools" = {pkgs, ...}: {
+  flake.modules.homeManager."os/macos/tools" = {pkgs, ...}: {
     home = {
       packages = with pkgs; [
         duti

@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos."wsl/nvidia" = {lib, ...}: {
+  flake.modules.nixos."os/nixos/wsl/nvidia" = {lib, ...}: {
     wsl.useWindowsDriver = true;
     hardware.graphics.enable = true;
 

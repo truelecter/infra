@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos."system/zfs" = {
+  flake.modules.nixos."os/nixos/zfs" = {
     lib,
     pkgs,
     ...

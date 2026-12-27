@@ -8,13 +8,13 @@
 
   suites = self.lib.buildSuites (_: {
     base = with features.darwin; [
-      system.base
+      os.macos.base
       nix.settings
       shell.basics
       nix.caches
       system.fonts
       networking.tailscale
-      macos.homebrew
+      os.macos.homebrew
       security.sops
       security.sudo-touch-id
       apps.one-password
@@ -27,7 +27,7 @@
     ];
 
     system-preferences = [
-      features.darwin.macos.system-preferences
+      features.darwin.os.macos.system-preferences
     ];
   });
 
