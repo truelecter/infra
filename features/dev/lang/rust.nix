@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.lang-rust = {
+  flake.modules.homeManager."dev/lang/rust" = {
     programs.vscode-universal.profiles.default = {
       extensions = [
         "rust-lang.rust-analyzer"

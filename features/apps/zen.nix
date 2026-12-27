@@ -1,5 +1,5 @@
 {inputs, ...}: {
-  flake.modules.homeManager.zen = {
+  flake.modules.homeManager."apps/zen" = {
     config,
     lib,
     pkgs,

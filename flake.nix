@@ -330,13 +330,16 @@
               inherit (config) systems;
             };
 
-          # `flake.modules` with keys, so that a module imported twice applies once.
+          # `flake.modules` with names split at `/`: "apps/zen" is `features.<class>.apps.zen`.
+          # The key makes a module imported twice apply once.
           features =
-            lib.mapAttrs (class:
-              lib.mapAttrs (name: module: {
-                key = "features.${class}.${name}";
-                imports = [module];
-              }))
+            lib.mapAttrs (class: modules:
+              lib.foldl' lib.recursiveUpdate {} (lib.mapAttrsToList (name: module:
+                  lib.setAttrByPath (lib.splitString "/" name) {
+                    key = "features.${class}.${name}";
+                    imports = [module];
+                  })
+                modules))
             self.modules;
 
           nixosModules = self.modules.nixos;

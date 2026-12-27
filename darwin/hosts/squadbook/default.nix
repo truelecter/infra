@@ -9,10 +9,10 @@
     ++ suites.editors
     ++ suites.system-preferences
     ++ [
-      features.darwin.gpg
+      features.darwin.security.gpg
 
-      features.darwin.remote-builder
-      features.darwin.build-machines
+      features.darwin.nix.remote-builder
+      features.darwin.nix.build-machines
 
       users.darwin."andrii.panasiuk"
 

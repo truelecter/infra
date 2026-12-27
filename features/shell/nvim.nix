@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.nvim = {pkgs, ...}: {
+  flake.modules.homeManager."shell/nvim" = {pkgs, ...}: {
     home.sessionVariables = {
       EDITOR = "nvim";
       GIT_EDITOR = "nvim";

@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.topology = {
+  flake.modules.nixos."networking/topology" = {
     config,
     lib,
     ...

@@ -1,12 +1,12 @@
 {self, ...}: {
-  flake.modules.nixos.https-certificate-issuer = {
+  flake.modules.nixos."services/https-certificate-issuer" = {
     config,
     lib,
     ...
   }: {
     imports = [
-      self.features.nixos.acme
-      self.features.nixos.sops
+      self.features.nixos.services.acme
+      self.features.nixos.security.sops
     ];
 
     # Prefer DNS-01 challenges over HTTP-01

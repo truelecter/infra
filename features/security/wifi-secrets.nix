@@ -1,6 +1,6 @@
 {self, ...}: {
-  flake.modules.nixos.wifi-secrets = {
-    imports = [self.features.nixos.sops];
+  flake.modules.nixos."security/wifi-secrets" = {
+    imports = [self.features.nixos.security.sops];
 
     users.groups.wpa_supplicant = {};
 

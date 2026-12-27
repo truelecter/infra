@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.lang-python = {pkgs, ...}: {
+  flake.modules.homeManager."dev/lang/python" = {pkgs, ...}: {
     programs.vscode-universal.profiles.default = {
       extensions = [
         "ms-python.python"

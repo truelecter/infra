@@ -13,56 +13,56 @@
 
   hmSuites = self.lib.buildSuites (suites: {
     base = with features.homeManager; [
-      base
-      git
-      ssh
-      direnv
-      zsh
-      tmux
-      nvim
+      system.base
+      dev.git
+      shell.ssh
+      shell.direnv
+      shell.zsh
+      shell.tmux
+      shell.nvim
     ];
 
     develop = with features.homeManager; [
-      aws
-      k8s
-      lang-terraform
-      lang-nix
-      lang-go
-      lang-python
-      lang-rust
+      dev.aws
+      dev.k8s
+      dev.lang.terraform
+      dev.lang.nix
+      dev.lang.go
+      dev.lang.python
+      dev.lang.rust
     ];
 
     git = [
-      features.homeManager.git-identity
+      features.homeManager.dev.git-identity
     ];
 
     darwin-gui = with features.homeManager; [
-      zen
-      one-password-zen
-      ghostty
-      macos-tools
-      gpg
-      system-preferences
-      bettercmdtab
+      apps.zen
+      apps.one-password-zen
+      shell.ghostty
+      macos.tools
+      security.gpg
+      macos.system-preferences
+      apps.bettercmdtab
     ];
 
     workstation =
       (with features.homeManager; [
-        cursor
-        android
-        ai
+        dev.ide.cursor
+        dev.android
+        dev.ai
       ])
       ++ suites.base
       ++ suites.develop;
 
     # What the system configuration gives a managed host.
     standalone = with features.homeManager; [
-      home-manager
-      nix-settings
-      gpg-agent
-      fonts
-      shell-basics
-      sublime-text-standalone
+      nix.home-manager
+      nix.settings
+      security.gpg-agent
+      system.fonts
+      shell.basics
+      apps.sublime-text-standalone
     ];
 
     server-dev = suites.develop ++ [inputs.nixos-vscode-server.homeModules.default];

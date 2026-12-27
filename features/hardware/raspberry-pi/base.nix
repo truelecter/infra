@@ -1,5 +1,5 @@
 {self, ...}: {
-  flake.modules.nixos.rpi-base = {
+  flake.modules.nixos."hardware/raspberry-pi/base" = {
     lib,
     pkgs,
     ...

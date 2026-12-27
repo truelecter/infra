@@ -9,7 +9,7 @@
   imports =
     suites.wsl
     ++ [
-      features.nixos.build-machines
+      features.nixos.nix.build-machines
 
       ./secrets.nix
       ./bluetooth.nix

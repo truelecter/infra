@@ -1,6 +1,6 @@
 {lib, ...}: {
   flake.modules = lib.genAttrs ["nixos" "darwin"] (_: {
-    tailscale = {
+    "networking/tailscale" = {
       services.tailscale = {
         enable = true;
       };

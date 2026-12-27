@@ -7,7 +7,7 @@
     suites.base
     ++ suites._3d-printing
     ++ [
-      features.nixos.zfs
+      features.nixos.system.zfs
       ./hardware-configuration.nix
       ./wifi.nix
       ./wifi-watchdog.nix

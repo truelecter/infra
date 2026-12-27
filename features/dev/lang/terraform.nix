@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.lang-terraform = {
+  flake.modules.homeManager."dev/lang/terraform" = {
     config,
     pkgs,
     ...

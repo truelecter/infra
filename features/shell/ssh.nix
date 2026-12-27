@@ -1,5 +1,5 @@
 {self, ...}: {
-  flake.modules.homeManager.ssh = let
+  flake.modules.homeManager."shell/ssh" = let
     hostnames = builtins.attrNames self.deploy.nodes;
   in {
     home.file = {

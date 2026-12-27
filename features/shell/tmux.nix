@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.tmux = {
+  flake.modules.homeManager."shell/tmux" = {
     config,
     lib,
     pkgs,

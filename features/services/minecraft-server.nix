@@ -3,10 +3,10 @@
   self,
   ...
 }: {
-  flake.modules.nixos.minecraft-server = {
+  flake.modules.nixos."services/minecraft-server" = {
     imports = [
       inputs.yanms.nixosModules.default
-      self.features.nixos.sops
+      self.features.nixos.security.sops
     ];
 
     users.groups.minecraft-servers-backup = {};

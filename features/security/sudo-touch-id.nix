@@ -1,5 +1,5 @@
 {
-  flake.modules.darwin.sudo-touch-id = {
+  flake.modules.darwin."security/sudo-touch-id" = {
     security.pam.services.sudo_local = {
       enable = true;
 

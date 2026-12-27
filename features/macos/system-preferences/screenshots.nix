@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.system-preferences = {
+  flake.modules.homeManager."macos/system-preferences" = {
     config,
     lib,
     ...

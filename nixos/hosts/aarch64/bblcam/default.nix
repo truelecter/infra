@@ -6,16 +6,16 @@
 }: {
   imports =
     [
-      features.nixos.caches
-      features.nixos.tailscale
+      features.nixos.nix.caches
+      features.nixos.networking.tailscale
 
-      features.nixos.base
-      features.nixos.root-password
+      features.nixos.system.base
+      features.nixos.security.root-password
 
       users.nixos.truelecter
     ]
     ++ suites._3d-printing
-    ++ [features.nixos.rpi02]
+    ++ [features.nixos.hardware.raspberry-pi.rpi02]
     ++ [
       ./hardware-configuration.nix
       ./camera.nix

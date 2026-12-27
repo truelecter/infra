@@ -48,9 +48,9 @@
         # built path can be registered valid while its files are still empty.
         nix.settings.fsync-store-paths = true;
       }
-      features.nixos.remote-builder
-      features.nixos.faster-linux
-      features.nixos.github-actions-builder
+      features.nixos.nix.remote-builder
+      features.nixos.system.faster-linux
+      features.nixos.nix.github-actions-builder
     ];
   };
 in {

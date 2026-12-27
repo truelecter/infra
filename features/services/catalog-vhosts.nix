@@ -5,7 +5,7 @@
 {self, ...}: let
   inherit (self) catalog;
 in {
-  flake.modules.nixos.catalog-vhosts = {
+  flake.modules.nixos."services/catalog-vhosts" = {
     lib,
     config,
     ...

@@ -1,15 +1,15 @@
 {self, ...}: let
   cask.homebrew.casks = ["sublime-text"];
 in {
-  flake.modules.darwin.sublime-text = {
+  flake.modules.darwin."apps/sublime-text" = {
     imports = [cask];
 
-    home-manager.sharedModules = [self.features.homeManager.sublime-text];
+    home-manager.sharedModules = [self.features.homeManager.apps.sublime-text];
   };
 
   flake.modules.homeManager = {
     # File associations.
-    sublime-text.tl.services.duti = {
+    "apps/sublime-text".tl.services.duti = {
       enable = true;
       associations = ''
         com.sublimetext.4 .md all
@@ -25,9 +25,9 @@ in {
     };
 
     # For homes without nix-darwin.
-    sublime-text-standalone.imports = [
-      self.features.homeManager.homebrew
-      self.features.homeManager.sublime-text
+    "apps/sublime-text-standalone".imports = [
+      self.features.homeManager.macos.homebrew
+      self.features.homeManager.apps.sublime-text
       cask
     ];
   };

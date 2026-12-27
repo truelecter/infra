@@ -8,26 +8,26 @@
 
   suites = self.lib.buildSuites (_: {
     base = with features.darwin; [
-      base
-      nix-settings
-      shell-basics
-      caches
-      fonts
-      tailscale
-      homebrew
-      sops
-      sudo-touch-id
-      one-password
-      telegram
-      lan-dns
+      system.base
+      nix.settings
+      shell.basics
+      nix.caches
+      system.fonts
+      networking.tailscale
+      macos.homebrew
+      security.sops
+      security.sudo-touch-id
+      apps.one-password
+      apps.telegram
+      networking.lan-dns
     ];
 
     editors = [
-      features.darwin.sublime-text
+      features.darwin.apps.sublime-text
     ];
 
     system-preferences = [
-      features.darwin.system-preferences
+      features.darwin.macos.system-preferences
     ];
   });
 

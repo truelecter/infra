@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.direnv = {
+  flake.modules.homeManager."shell/direnv" = {
     xdg.configFile."direnv/direnv.toml".text = ''
       [global]
       warn_timeout = "2m"

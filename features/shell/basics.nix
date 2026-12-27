@@ -51,7 +51,7 @@
 in {
   flake.modules =
     lib.genAttrs ["nixos" "darwin"] (_: {
-      shell-basics = {
+      "shell/basics" = {
         lib,
         pkgs,
         ...
@@ -77,7 +77,7 @@ in {
     })
     // {
       # For homes without a system profile.
-      homeManager.shell-basics = {pkgs, ...}: {
+      homeManager."shell/basics" = {pkgs, ...}: {
         home = {
           # programs.neovim installs its own build.
           packages = lib.subtractLists [pkgs.neovim] (packages pkgs);

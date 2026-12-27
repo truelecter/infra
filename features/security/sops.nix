@@ -1,5 +1,5 @@
 {inputs, ...}: {
-  flake.modules.nixos.sops = {lib, ...}: {
+  flake.modules.nixos."security/sops" = {lib, ...}: {
     imports = [inputs.sops-nix.nixosModules.sops];
 
     sops.gnupg.sshKeyPaths = lib.mkDefault [
@@ -7,7 +7,7 @@
     ];
   };
 
-  flake.modules.darwin.sops = {lib, ...}: {
+  flake.modules.darwin."security/sops" = {lib, ...}: {
     imports = [inputs.sops-nix.darwinModules.sops];
 
     sops.gnupg.sshKeyPaths = lib.mkDefault [

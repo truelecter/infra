@@ -3,9 +3,9 @@
   self,
   ...
 }: {
-  flake.modules.nixos.rpi02 = {pkgs, ...}: {
+  flake.modules.nixos."hardware/raspberry-pi/rpi02" = {pkgs, ...}: {
     imports = [
-      self.features.nixos.rpi-base
+      self.features.nixos.hardware.raspberry-pi.base
       inputs.nixos-hardware.nixosModules.raspberry-pi-3
     ];
 

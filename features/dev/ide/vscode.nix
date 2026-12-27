@@ -1,7 +1,7 @@
 {self, ...}: {
-  flake.modules.homeManager.vscode = {pkgs, ...}: {
+  flake.modules.homeManager."dev/ide/vscode" = {pkgs, ...}: {
     imports = [
-      self.features.homeManager.ide-base
+      self.features.homeManager.dev.ide.base
     ];
 
     programs.vscode = {

@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.bettercmdtab = {
+  flake.modules.homeManager."apps/bettercmdtab" = {
     config,
     pkgs,
     ...

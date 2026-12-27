@@ -2,7 +2,7 @@
 # returns memory the guest frees to macOS, so the VM can be sized generously. Start it by hand
 # with `colima start`; it stops itself after `idleMinutes` without running containers.
 {
-  flake.modules.homeManager.colima = {
+  flake.modules.homeManager."containers/colima" = {
     config,
     lib,
     pkgs,

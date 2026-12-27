@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.ghostty = {
+  flake.modules.homeManager."shell/ghostty" = {
     pkgs,
     lib,
     config,

@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.system-preferences = {
+  flake.modules.homeManager."macos/system-preferences" = {
     targets.darwin.defaults = {
       NSGlobalDomain = {
         AppleFontSmoothing = 0;
@@ -48,7 +48,7 @@
   };
 
   # System-wide preferences, written as root.
-  flake.modules.darwin.system-preferences = {config, ...}: {
+  flake.modules.darwin."macos/system-preferences" = {config, ...}: {
     system.defaults = {
       smb = {
         NetBIOSName = config.networking.hostName;

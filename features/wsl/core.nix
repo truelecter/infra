@@ -1,5 +1,5 @@
 {inputs, ...}: {
-  flake.modules.nixos.wsl = {pkgs, ...}: {
+  flake.modules.nixos."wsl/core" = {pkgs, ...}: {
     imports = [inputs.nixos-wsl.nixosModules.wsl];
 
     wsl = {

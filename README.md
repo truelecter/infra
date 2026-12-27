@@ -55,19 +55,19 @@ Some modules and packages come from my separate flakes:
 
 ## Features
 
-Every `.nix` file in `/features` (the folders only group them) is a flake-parts module that is loaded automatically, except paths starting with `_`. It publishes its part for each class it supports:
+Every `.nix` file in `/features` is a flake-parts module that is loaded automatically, except paths starting with `_`. It publishes its part for each class it supports, named after its path:
 
 ```nix
 {
-  flake.modules.darwin.telegram.homebrew.casks = ["telegram-desktop"];
+  flake.modules.darwin."apps/telegram".homebrew.casks = ["telegram-desktop"];
 
-  flake.modules.homeManager.telegram = {pkgs, ...}: {
+  flake.modules.homeManager."apps/telegram" = {pkgs, ...}: {
     home.packages = [pkgs.telegram-desktop];
   };
 }
 ```
 
-Publishing doesn't enable anything. Suites (`nixos/default.nix`, `darwin/default.nix`, `home/default.nix`), hosts and users import features as `features.<class>.<name>`, for example `features.darwin.telegram`. A feature that needs another one imports it the same way, through `self.features`. Configuration that only one host needs stays in that host's folder.
+Publishing doesn't enable anything. Suites (`nixos/default.nix`, `darwin/default.nix`, `home/default.nix`), hosts and users import features as `features.<class>.<category>.<name>`, for example `features.darwin.apps.telegram`. A feature that needs another one imports it the same way, through `self.features`. Configuration that only one host needs stays in that host's folder.
 
 ## Apply Configurations
 

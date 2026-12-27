@@ -76,12 +76,12 @@
 in {
   flake.modules =
     lib.genAttrs ["nixos" "darwin"] (_: {
-      fonts = {pkgs, ...}: {
+      "system/fonts" = {pkgs, ...}: {
         fonts.packages = fonts pkgs;
       };
     })
     // {
-      homeManager.fonts = {pkgs, ...}: {
+      homeManager."system/fonts" = {pkgs, ...}: {
         home.packages = fonts pkgs;
       };
     };

@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.lang-nix = {
+  flake.modules.homeManager."dev/lang/nix" = {
     pkgs,
     lib,
     ...

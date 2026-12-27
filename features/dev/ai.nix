@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.ai = {
+  flake.modules.homeManager."dev/ai" = {
     config,
     pkgs,
     lib,

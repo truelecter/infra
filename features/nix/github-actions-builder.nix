@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.github-actions-builder = {
+  flake.modules.nixos."nix/github-actions-builder" = {
     users.users.gha-builder = {
       isNormalUser = true;
 

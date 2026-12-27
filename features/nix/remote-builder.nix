@@ -1,6 +1,6 @@
 {lib, ...}: {
   flake.modules = lib.genAttrs ["nixos" "darwin"] (_: {
-    remote-builder = {
+    "nix/remote-builder" = {
       lib,
       pkgs,
       config,

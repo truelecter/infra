@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.base = {pkgs, ...}: {
+  flake.modules.homeManager."system/base" = {pkgs, ...}: {
     xdg.enable = true;
 
     programs = {

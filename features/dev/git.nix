@@ -1,6 +1,6 @@
 {
   flake.modules.homeManager = {
-    git = {
+    "dev/git" = {
       programs.delta = {
         enable = true;
         enableGitIntegration = true;
@@ -89,7 +89,7 @@
       };
     };
 
-    git-identity = {
+    "dev/git-identity" = {
       programs.git.settings = {
         user = {
           email = "andrew.panassiouk@gmail.com";

@@ -1,5 +1,5 @@
 {
-  flake.modules.darwin.base = {
+  flake.modules.darwin."system/base" = {
     lib,
     config,
     ...

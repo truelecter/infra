@@ -1,11 +1,11 @@
 {self, ...}: {
-  flake.modules.nixos.root-password = {
+  flake.modules.nixos."security/root-password" = {
     lib,
     config,
     ...
   }: {
     imports = [
-      self.features.nixos.sops
+      self.features.nixos.security.sops
     ];
 
     sops.secrets = {

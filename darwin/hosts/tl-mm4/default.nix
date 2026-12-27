@@ -10,9 +10,9 @@
     ++ suites.editors
     ++ suites.system-preferences
     ++ [
-      features.darwin.remote-builder
-      features.darwin.build-machines
-      features.darwin.parsec
+      features.darwin.nix.remote-builder
+      features.darwin.nix.build-machines
+      features.darwin.apps.parsec
 
       users.darwin.truelecter
 

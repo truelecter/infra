@@ -1,5 +1,5 @@
 {inputs, ...}: {
-  flake.modules.darwin.homebrew = {config, ...}: {
+  flake.modules.darwin."macos/homebrew" = {config, ...}: {
     imports = [inputs.nix-homebrew.darwinModules.nix-homebrew];
 
     # Homebrew itself comes from the nix-homebrew flake input, so its version
@@ -29,7 +29,7 @@
   };
 
   # For homes without nix-darwin.
-  flake.modules.homeManager.homebrew = {
+  flake.modules.homeManager."macos/homebrew" = {
     imports = [inputs.home-manager-brew.homeManagerModules.default];
 
     homebrew = {

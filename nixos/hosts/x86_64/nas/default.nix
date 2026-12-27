@@ -13,12 +13,12 @@ in {
       inputs.nixflix.nixosModules.default
       inputs.self.modules.nixos.nixflix-cleanuparr
 
-      features.nixos.remote-builder
-      features.nixos.zfs
-      features.nixos.https-certificate-issuer
-      features.nixos.catalog-vhosts
+      features.nixos.nix.remote-builder
+      features.nixos.system.zfs
+      features.nixos.services.https-certificate-issuer
+      features.nixos.services.catalog-vhosts
 
-      features.nixos.podman
+      features.nixos.containers.podman
 
       ./media-server
 

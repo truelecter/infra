@@ -1,12 +1,12 @@
 {self, ...}: {
-  flake.modules.homeManager.cursor = {
+  flake.modules.homeManager."dev/ide/cursor" = {
     config,
     pkgs,
     lib,
     ...
   }: {
     imports = [
-      self.features.homeManager.ide-base
+      self.features.homeManager.dev.ide.base
     ];
 
     home.shellAliases = {

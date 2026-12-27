@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.embedded = {
+  flake.modules.homeManager."dev/embedded" = {
     programs.vscode-universal.profiles.default = {
       extensions = [
         "probe-rs.probe-rs-debugger"

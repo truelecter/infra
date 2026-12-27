@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.k8s = {pkgs, ...}: let
+  flake.modules.homeManager."dev/k8s" = {pkgs, ...}: let
     helm-wrapped = pkgs.wrapHelm pkgs.kubernetes-helm {plugins = [pkgs.kubernetes-helmPlugins.helm-diff];};
   in {
     programs.vscode-universal.profiles.default = {

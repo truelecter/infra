@@ -1,6 +1,6 @@
 {
   # The system-wide agent of nix-darwin.
-  flake.modules.darwin.gpg = {pkgs, ...}: {
+  flake.modules.darwin."security/gpg" = {pkgs, ...}: {
     environment.systemPackages = [
       pkgs.gnupg
     ];
@@ -15,7 +15,7 @@
   };
 
   flake.modules.homeManager = {
-    gpg = {
+    "security/gpg" = {
       config,
       lib,
       pkgs,
@@ -38,7 +38,7 @@
     };
 
     # For homes without a system-wide agent.
-    gpg-agent = {pkgs, ...}: {
+    "security/gpg-agent" = {pkgs, ...}: {
       home.packages = [pkgs.gnupg];
 
       services.gpg-agent = {

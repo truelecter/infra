@@ -2,7 +2,7 @@
 {self, ...}: let
   inherit (self) catalog;
 in {
-  flake.modules.nixos.mdns = {
+  flake.modules.nixos."networking/mdns" = {
     lib,
     config,
     ...

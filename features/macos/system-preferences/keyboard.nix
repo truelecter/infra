@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.system-preferences = {lib, ...}: let
+  flake.modules.homeManager."macos/system-preferences" = {lib, ...}: let
     off = {enabled = false;};
     on = {enabled = true;};
     # Cmd+Space: ASCII space, key code 49, Command modifier.

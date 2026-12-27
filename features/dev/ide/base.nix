@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.ide-base = {
+  flake.modules.homeManager."dev/ide/base" = {
     programs.vscode-universal = {
       profiles.default = {
         enableExtensionUpdateCheck = false;

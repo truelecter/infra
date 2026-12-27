@@ -6,7 +6,7 @@
   imports =
     suites.base
     ++ suites.klipper-printer
-    ++ [features.nixos.cm4]
+    ++ [features.nixos.hardware.raspberry-pi.cm4]
     ++ [
       ./hardware-configuration.nix
       ./klipper
