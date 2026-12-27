@@ -39,7 +39,6 @@ in {
       in
         # Add-on ID (from its manifest) = addons.mozilla.org slug.
         builtins.mapAttrs (_: amo) {
-          "{d634138d-c276-4fc8-924b-40a0ea21d284}" = "1password-x-password-manager";
           "uBlock0@raymondhill.net" = "ublock-origin";
           "addon@darkreader.org" = "darkreader";
           "{3c6bf0cc-3ae2-42fb-9993-0d33104fdcaf}" = "youtube-addon";

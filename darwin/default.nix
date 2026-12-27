@@ -15,7 +15,7 @@
 
       darwin.core
       darwin.security.pam
-      darwin.security.one-password
+      features.darwin.one-password
       features.darwin.telegram
       darwin.secrets
       darwin.lan-dns

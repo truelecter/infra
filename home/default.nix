@@ -38,6 +38,7 @@
 
     darwin-gui = with profiles.home; [
       zen
+      features.homeManager.one-password-zen
       shell.ghostty
       darwin.core
       darwin.gpg
