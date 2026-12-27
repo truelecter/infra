@@ -5,7 +5,7 @@
     ...
   }: {
     imports = [
-      self.features.nixos.security.sops
+      self.profiles.nixos.security.sops
     ];
 
     sops.secrets = {

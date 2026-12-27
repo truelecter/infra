@@ -31,7 +31,7 @@ in {
         sshKey = config.sops.secrets.remote-builder-pk.path;
       };
     in {
-      imports = [self.features.${class}.security.sops];
+      imports = [self.profiles.${class}.security.sops];
 
       environment.etc."ssh/ssh_config.d/100-linux-builder.conf".text = ''
         Host mm4-builder

@@ -7,7 +7,7 @@
   }: let
     cfg = config.printer.wifi;
   in {
-    imports = [self.features.nixos.security.wifi-secrets];
+    imports = [self.profiles.nixos.security.wifi-secrets];
 
     config = lib.mkIf cfg.enable (lib.mkMerge [
       {

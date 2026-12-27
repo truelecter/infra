@@ -1,6 +1,6 @@
 {
   suites,
-  features,
+  profiles,
   users,
   ...
 }: {
@@ -9,10 +9,10 @@
     ++ suites.editors
     ++ suites.system-preferences
     ++ [
-      features.darwin.security.gpg
+      profiles.darwin.security.gpg
 
-      features.darwin.nix.remote-builder
-      features.darwin.nix.build-machines
+      profiles.darwin.nix.remote-builder
+      profiles.darwin.nix.build-machines
 
       users.darwin."andrii.panasiuk"
 

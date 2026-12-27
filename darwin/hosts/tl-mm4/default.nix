@@ -1,6 +1,6 @@
 {
   inputs,
-  features,
+  profiles,
   suites,
   users,
   ...
@@ -10,9 +10,9 @@
     ++ suites.editors
     ++ suites.system-preferences
     ++ [
-      features.darwin.nix.remote-builder
-      features.darwin.nix.build-machines
-      features.darwin.apps.parsec
+      profiles.darwin.nix.remote-builder
+      profiles.darwin.nix.build-machines
+      profiles.darwin.apps.parsec
 
       users.darwin.truelecter
 

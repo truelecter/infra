@@ -6,7 +6,7 @@
   flake.modules.nixos."services/minecraft-server" = {
     imports = [
       inputs.yanms.nixosModules.default
-      self.features.nixos.security.sops
+      self.profiles.nixos.security.sops
     ];
 
     users.groups.minecraft-servers-backup = {};

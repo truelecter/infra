@@ -330,13 +330,13 @@
               inherit (config) systems;
             };
 
-          # `flake.modules` with names split at `/`: "apps/zen" is `features.<class>.apps.zen`.
+          # `flake.modules` with names split at `/`: "apps/zen" is `profiles.<class>.apps.zen`.
           # The key makes a module imported twice apply once.
-          features =
+          profiles =
             lib.mapAttrs (class: modules:
               lib.foldl' lib.recursiveUpdate {} (lib.mapAttrsToList (name: module:
                   lib.setAttrByPath (lib.splitString "/" name) {
-                    key = "features.${class}.${name}";
+                    key = "profiles.${class}.${name}";
                     imports = [module];
                   })
                 modules))
@@ -373,7 +373,7 @@
 
             ./terranix
           ]
-          ++ selfLib.importTree ./features;
+          ++ selfLib.importTree ./profiles;
 
         perSystem = {...}: {
           nixpkgs = {

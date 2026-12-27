@@ -41,7 +41,7 @@ This flake is configured using [flake-parts](https://github.com/hercules-ci/flak
   - `/parts/raspberry-pi` - Raspberry Pi specific configurations
   - `/parts/rockchip` - Rockchip SoC configurations
   - `/parts/k8s` - K3S wrappers and version pinning
-- `/features` - Shared configuration, one file or folder per feature (see [Features](#features))
+- `/profiles` - Shared configuration, one file or folder per profile (see [Profiles](#profiles))
 - `/lib` - Helper functions and utilities
 - `/secrets` - Encrypted secrets (using sops-nix)
 - `/shell` - Development shell configurations
@@ -53,9 +53,9 @@ Some modules and packages come from my separate flakes:
 - [`klipper.nix`](https://github.com/truelecter/klipper.nix) - 3D printer stack: Klipper packages and plugins, `services.klipper`, KlipperScreen, camera-streamer.
 - [`yanms.nix`](https://github.com/truelecter/yanms.nix) - Minecraft servers: the `services.yanms` module, modpacks and mod jars.
 
-## Features
+## Profiles
 
-Every `.nix` file in `/features` is a flake-parts module that is loaded automatically, except paths starting with `_`. It publishes its part for each class it supports, named after its path:
+Every `.nix` file in `/profiles` is a flake-parts module that is loaded automatically, except paths starting with `_`. It publishes its part for each class it supports, named after its path:
 
 ```nix
 {
@@ -67,7 +67,7 @@ Every `.nix` file in `/features` is a flake-parts module that is loaded automati
 }
 ```
 
-Publishing doesn't enable anything. Suites (`nixos/default.nix`, `darwin/default.nix`, `home/default.nix`), hosts and users import features as `features.<class>.<category>.<name>`, for example `features.darwin.apps.telegram`. A feature that needs another one imports it the same way, through `self.features`. Configuration that only one host needs stays in that host's folder.
+Publishing doesn't enable anything. Suites (`nixos/default.nix`, `darwin/default.nix`, `home/default.nix`), hosts and users import profiles as `profiles.<class>.<category>.<name>`, for example `profiles.darwin.apps.telegram`. A profile that needs another one imports it the same way, through `self.profiles`. Configuration that only one host needs stays in that host's folder.
 
 ## Apply Configurations
 

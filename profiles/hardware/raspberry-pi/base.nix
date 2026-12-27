@@ -5,8 +5,8 @@
     ...
   }: {
     imports = [
-      self.features.nixos.raspberry-pi-overlay
-      self.features.nixos.nixos-raspberry-pi-overlays
+      self.profiles.nixos.raspberry-pi-overlay
+      self.profiles.nixos.nixos-raspberry-pi-overlays
     ];
 
     boot = {

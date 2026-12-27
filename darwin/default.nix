@@ -4,10 +4,10 @@
   lib,
   ...
 }: let
-  inherit (self) features users;
+  inherit (self) profiles users;
 
   suites = self.lib.buildSuites (_: {
-    base = with features.darwin; [
+    base = with profiles.darwin; [
       os.macos.base
       nix.settings
       shell.basics
@@ -23,11 +23,11 @@
     ];
 
     editors = [
-      features.darwin.apps.sublime-text
+      profiles.darwin.apps.sublime-text
     ];
 
     system-preferences = [
-      features.darwin.os.macos.system-preferences
+      profiles.darwin.os.macos.system-preferences
     ];
   });
 
@@ -41,7 +41,7 @@
   in {
     ${hostname} = darwin.lib.darwinSystem {
       specialArgs = {
-        inherit inputs features suites users;
+        inherit inputs profiles suites users;
         inherit (self) catalog overlays;
       };
       modules =

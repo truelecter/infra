@@ -10,7 +10,7 @@
 in {
   imports = hmSuites.workstation;
 
-  # OMP on Amazon Bedrock: the roles routed to in features/dev/ai.nix, mapped to models.
+  # OMP on Amazon Bedrock: the roles routed to in profiles/dev/ai.nix, mapped to models.
   programs.oh-my-pi = {
     settings = {
       modelRoles = {
@@ -50,7 +50,7 @@ in {
 
   # Per user: the model Paseo generates agent titles, branch names, commit and PR text with (the
   # thinking level goes in thinkingOptionId, not in the model id). The rest of programs.paseo is
-  # in features/dev/ai.nix.
+  # in profiles/dev/ai.nix.
   programs.paseo.settings.agents.metadataGeneration.providers = [
     {
       provider = "omp";

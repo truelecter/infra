@@ -4,7 +4,7 @@
   lib,
   ...
 }: let
-  inherit (self) features;
+  inherit (self) profiles;
 
   sshKeys = [
     "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDYKTlyWIGFv0GlrysdzueaXSdHOYkm35OaWsshTr0dHehFZXwWKqXms2tELy9fec2W+kr1gVFuvJcSg9wZltYuHC2OGKXhl8YITYVjSQyqd6isfGdL/HTP4psrICcpBGjmxFR7pCUcjbpF02J/HS57YC1wMEruidIm7rhwHvXIIKfCTa5BYyDaY+xEmrqFyEK2EyJ9TanaYZRE34pd+UYY2A+uKmhR7DLb/o8VlCjE8yHrq2x+kpzFMamQ2Kz4OIFejBNnBsgWK5vTlRG4xpizIDJnunIvTnj2cQqcyMLEbeJ6WIO8KolG4RcMmV2iJhuFopCYrGsAfTNyn4TprHm8D1fw95UeVEF53fyRL/REyIqazPXiMPRtYV/eH2km65j3RW1T80fFo8ueFAuKJU6uTomDbbqSmU9SbBabjlZoJWqi8BMTyX5f3xreNkM6bplca/yAMNq5KMIOlSHanak0tbV+UK4TEjAcJJuqUIvWaG1JlWGaKFmXNmwnTpC8xQhE5Iv6wv07zhXyqEi9xIQLAT5pHmP0Rf/elKObOur1epTFEapUyQ6Xfx1QmrP4zBR2WhCP2WzJsM/fGsd2fk75eQQ3W6HPIe5tD4qKZeHMGD7Ar8JyqyiXFKGtaZq/pKpG8V9nlEbSznS1CuBtvWAlvx4IVBYXq6SKfO0MgM+6Dw== yubikey-alpha"
@@ -12,7 +12,7 @@
   ];
 
   hmSuites = self.lib.buildSuites (suites: {
-    base = with features.homeManager; [
+    base = with profiles.homeManager; [
       system.base
       dev.git
       shell.ssh
@@ -22,7 +22,7 @@
       shell.nvim
     ];
 
-    develop = with features.homeManager; [
+    develop = with profiles.homeManager; [
       dev.aws
       dev.k8s
       dev.lang.terraform
@@ -33,10 +33,10 @@
     ];
 
     git = [
-      features.homeManager.dev.git-identity
+      profiles.homeManager.dev.git-identity
     ];
 
-    darwin-gui = with features.homeManager; [
+    darwin-gui = with profiles.homeManager; [
       apps.zen
       apps.one-password-zen
       shell.ghostty
@@ -47,7 +47,7 @@
     ];
 
     workstation =
-      (with features.homeManager; [
+      (with profiles.homeManager; [
         dev.ide.cursor
         dev.android
         dev.ai
@@ -56,7 +56,7 @@
       ++ suites.develop;
 
     # What the system configuration gives a managed host.
-    standalone = with features.homeManager; [
+    standalone = with profiles.homeManager; [
       nix.home-manager
       nix.settings
       security.gpg-agent
@@ -68,7 +68,7 @@
     server-dev = suites.develop ++ [inputs.nixos-vscode-server.homeModules.default];
   });
 
-  # Option modules every home gets. Features are picked by suites, users and hosts instead.
+  # Option modules every home gets. Profiles are picked by suites, users and hosts instead.
   sharedModules = [
     self.homeModules.catppuccin
     self.homeModules.duti

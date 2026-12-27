@@ -1,12 +1,12 @@
 {
-  features,
+  profiles,
   suites,
   ...
 }: {
   imports =
     suites.base
     ++ suites.klipper-printer
-    ++ [features.nixos.hardware.raspberry-pi.cm4]
+    ++ [profiles.nixos.hardware.raspberry-pi.cm4]
     ++ [
       ./hardware-configuration.nix
       ./klipper

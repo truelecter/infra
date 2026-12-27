@@ -6,7 +6,7 @@
     ...
   }: {
     imports = [
-      self.features.homeManager.dev.ide.base
+      self.profiles.homeManager.dev.ide.base
     ];
 
     home.shellAliases = {

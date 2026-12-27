@@ -13,7 +13,7 @@
         type = types.path;
         example = lib.literalExpression "./configs/klipper.d";
         description = ''
-          Directory whose files are linked into `/etc/klipper`, on top of the shared `klipper.d` of this feature; a file with the same path replaces the shared one.
+          Directory whose files are linked into `/etc/klipper`, on top of the shared `klipper.d` of this profile; a file with the same path replaces the shared one.
           It must contain `printer.cfg`, included by the shared `main.cfg`.
         '';
       };

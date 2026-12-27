@@ -1,5 +1,5 @@
 # `checks.<system>.nix-config`: flake.nix `nixConfig` has to be a literal, so it
-# can't read features/nix/_caches.nix. This fails when it lacks one of the
+# can't read profiles/nix/_caches.nix. This fails when it lacks one of the
 # substituters or keys the hosts use.
 {self, ...}: {
   perSystem = {
@@ -7,7 +7,7 @@
     pkgs,
     ...
   }: let
-    hosts = import ../features/nix/_caches.nix {inherit (self) catalog;};
+    hosts = import ../profiles/nix/_caches.nix {inherit (self) catalog;};
     flake = (import ../flake.nix).nixConfig;
 
     missing = what: wanted: present: map (v: "${what} ${v}") (lib.subtractLists present wanted);
@@ -19,7 +19,7 @@
       if problems == []
       then "touch $out"
       else ''
-        echo "flake.nix nixConfig lacks what features/nix/_caches.nix sets:" >&2
+        echo "flake.nix nixConfig lacks what profiles/nix/_caches.nix sets:" >&2
         ${lib.concatMapStringsSep "\n" (p: "echo ${lib.escapeShellArg "- ${p}"} >&2") problems}
         exit 1
       ''

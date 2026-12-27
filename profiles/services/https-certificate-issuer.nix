@@ -5,8 +5,8 @@
     ...
   }: {
     imports = [
-      self.features.nixos.services.acme
-      self.features.nixos.security.sops
+      self.profiles.nixos.services.acme
+      self.profiles.nixos.security.sops
     ];
 
     # Prefer DNS-01 challenges over HTTP-01

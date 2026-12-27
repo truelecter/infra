@@ -1,21 +1,21 @@
 {
   suites,
-  features,
+  profiles,
   users,
   ...
 }: {
   imports =
     [
-      features.nixos.nix.caches
-      features.nixos.networking.tailscale
+      profiles.nixos.nix.caches
+      profiles.nixos.networking.tailscale
 
-      features.nixos.os.nixos.base
-      features.nixos.security.root-password
+      profiles.nixos.os.nixos.base
+      profiles.nixos.security.root-password
 
       users.nixos.truelecter
     ]
     ++ suites._3d-printing
-    ++ [features.nixos.hardware.raspberry-pi.rpi02]
+    ++ [profiles.nixos.hardware.raspberry-pi.rpi02]
     ++ [
       ./hardware-configuration.nix
       ./camera.nix

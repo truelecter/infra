@@ -4,11 +4,11 @@
   lib,
   ...
 }: let
-  inherit (self) features users;
+  inherit (self) profiles users;
 
   suites = self.lib.buildSuites (suites: {
     base =
-      (with features.nixos; [
+      (with profiles.nixos; [
         os.nixos.base
         nix.settings
         shell.basics
@@ -18,7 +18,7 @@
       ])
       ++ [users.nixos.truelecter];
 
-    _3d-printing = with features.nixos; [
+    _3d-printing = with profiles.nixos; [
       networking.tailscale
       os.nixos.faster-linux
       os.nixos.minimize
@@ -26,11 +26,11 @@
       {imports = [inputs.klipper.nixosModules.default];}
     ];
 
-    klipper-printer = suites._3d-printing ++ [features.nixos.printer];
+    klipper-printer = suites._3d-printing ++ [profiles.nixos.printer];
 
     wsl =
       suites.base
-      ++ (with features.nixos; [
+      ++ (with profiles.nixos; [
         os.nixos.wsl.core
         os.nixos.wsl.docker
         os.nixos.wsl.nvidia
@@ -61,7 +61,7 @@
   in {
     ${hostname} = nixpkgs.lib.nixosSystem {
       specialArgs = {
-        inherit inputs features suites users;
+        inherit inputs profiles suites users;
         inherit (self) catalog overlays;
       };
       modules =
@@ -69,14 +69,14 @@
         # ++
         [
           home.nixosModules.home-manager
-          features.nixos.catppuccin
+          profiles.nixos.catppuccin
           nix-topology.nixosModules.default
           ncro.nixosModules.ncro
           # inputs.mt7927.nixosModules.default
         ]
         ++ [
-          features.nixos.networking.topology
-          features.nixos.networking.mdns
+          profiles.nixos.networking.topology
+          profiles.nixos.networking.mdns
           (
             {lib, ...}: {
               topology.extractors = {

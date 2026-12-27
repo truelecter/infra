@@ -1,5 +1,5 @@
 # .github/actions/prepare-build-environment/action.yml: Determinate Nix with
-# the hosts' caches (features/nix/_caches.nix) plus Attic for CI.
+# the hosts' caches (profiles/nix/_caches.nix) plus Attic for CI.
 {self, ...}: {
   perSystem = {
     lib,
@@ -8,7 +8,7 @@
     ...
   }: let
     inherit (self) catalog;
-    caches = import ../../features/nix/_caches.nix {inherit catalog;};
+    caches = import ../../profiles/nix/_caches.nix {inherit catalog;};
 
     # The nix module adds cache.nixos.org on hosts; CI's Nix needs it spelled out.
     substituters = caches.substituters ++ ["https://cache.nixos.org/"];

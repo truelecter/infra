@@ -1,16 +1,16 @@
 {
   suites,
-  features,
+  profiles,
   catalog,
   ...
 }: {
   imports =
     suites.base
-    ++ [features.nixos.services.minecraft-server]
+    ++ [profiles.nixos.services.minecraft-server]
     ++ [
-      features.nixos.nix.remote-builder
-      features.nixos.services.https-certificate-issuer
-      features.nixos.services.catalog-vhosts
+      profiles.nixos.nix.remote-builder
+      profiles.nixos.services.https-certificate-issuer
+      profiles.nixos.services.catalog-vhosts
 
       ./hardware-configuration.nix
       ./traffic-limit.nix
