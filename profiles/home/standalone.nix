@@ -6,27 +6,19 @@
   flake,
   ...
 }: let
-  shell = import ../common/_files/shell.nix {inherit pkgs;};
   fonts = import ../common/_files/fonts.nix {inherit pkgs;};
 in {
   programs.home-manager.enable = true;
 
   home = {
     packages =
-      # programs.neovim installs its own build.
-      lib.subtractLists [pkgs.neovim] shell.packages
-      ++ fonts
+      fonts
       ++ [pkgs.gnupg];
 
     shellAliases = {
       hms = "home-manager switch --flake";
     };
-
-    sessionVariables = shell.variables;
   };
-
-  # Any other module's alias wins, as over the system-wide ones.
-  programs.zsh.shellAliases = lib.mapAttrs (_: lib.mkDefault) shell.aliases;
 
   services.gpg-agent = {
     enable = true;

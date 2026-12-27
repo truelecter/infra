@@ -1,28 +1,4 @@
-{
-  lib,
-  pkgs,
-  ...
-}: let
-  shell = import ./_files/shell.nix {inherit pkgs;};
-in {
-  environment = {
-    systemPackages = shell.packages;
-    shellAliases = shell.aliases;
-
-    pathsToLink = ["/share/zsh"];
-
-    variables =
-      shell.variables
-      // {
-        # vim as default editor
-        EDITOR = "vim";
-        VISUAL = "vim";
-
-        # Don't clear the screen after quitting a `man` page.
-        MANPAGER = lib.mkDefault "less -X";
-      };
-  };
-
+{lib, ...}: {
   nix = {
     settings = let
       GB = 1024 * 1024 * 1024;

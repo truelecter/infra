@@ -160,6 +160,7 @@
         ++ hmSuites.darwin-gui
         ++ [
           profiles.home.standalone
+          features.homeManager.shell-basics
           features.homeManager.sublime-text-standalone
           module
           {

@@ -4,12 +4,13 @@
   lib,
   ...
 }: let
-  inherit (self) profiles users;
+  inherit (self) features profiles users;
 
   suites = self.lib.buildSuites profiles (profiles: suites: {
     base =
       (with profiles; [
         common.core
+        features.nixos.shell-basics
         common.caches
         common.networking.tailscale
 
@@ -78,6 +79,7 @@
     wsl = with profiles;
       [
         common.core
+        features.nixos.shell-basics
         common.caches
         common.networking.tailscale
 
@@ -120,7 +122,7 @@
   in {
     ${hostname} = nixpkgs.lib.nixosSystem {
       specialArgs = {
-        inherit inputs profiles suites users;
+        inherit inputs features profiles suites users;
         inherit (self) catalog overlays;
       };
       modules =

@@ -9,6 +9,7 @@
   suites = self.lib.buildSuites profiles (profiles: _suites: {
     base = with profiles; [
       common.core
+      features.darwin.shell-basics
       common.caches
       common.fonts
       common.networking.tailscale
