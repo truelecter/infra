@@ -1,6 +1,7 @@
 {
   lib,
   pkgs,
+  features,
   profiles,
   config,
   nixpkgs,
@@ -48,13 +49,13 @@
         # built path can be registered valid while its files are still empty.
         nix.settings.fsync-store-paths = true;
       }
-      profiles.common.remote-builder
+      features.nixos.remote-builder
       profiles.nixos.faster-linux
-      profiles.common.github-actions-builder
+      features.nixos.github-actions-builder
     ];
   };
 in {
-  # The VM is reached as `mm4-builder` via profiles.common.build-machines.
+  # The VM is reached as `mm4-builder` via features/build-machines.nix.
 
   launchd.daemons.darwin-builder = {
     environment = {

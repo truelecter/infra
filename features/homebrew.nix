@@ -1,5 +1,34 @@
 {inputs, ...}: {
-  # For homes without nix-darwin, which manages Homebrew on the darwin hosts.
+  flake.modules.darwin.homebrew = {config, ...}: {
+    imports = [inputs.nix-homebrew.darwinModules.nix-homebrew];
+
+    # Homebrew itself comes from the nix-homebrew flake input, so its version
+    # moves with flake.lock instead of going stale against the cask API.
+    # Taps are pinned too: every tap in `homebrew.taps` needs a matching
+    # `nix-homebrew.taps` entry, `brew tap` no longer works imperatively.
+    nix-homebrew = {
+      enable = true;
+      user = config.system.primaryUser;
+      autoMigrate = true;
+      mutableTaps = false;
+      taps = {
+        "homebrew/homebrew-core" = inputs.homebrew-core;
+        "homebrew/homebrew-cask" = inputs.homebrew-cask;
+      };
+    };
+
+    homebrew = {
+      enable = true;
+      taps = [
+        "homebrew/core"
+        "homebrew/cask"
+      ];
+      # Anything not declared in nix gets uninstalled, app data included.
+      onActivation.cleanup = "zap";
+    };
+  };
+
+  # For homes without nix-darwin.
   flake.modules.homeManager.homebrew = {
     imports = [inputs.home-manager-brew.homeManagerModules.default];
 

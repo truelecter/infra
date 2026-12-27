@@ -1,5 +1,6 @@
 {
   suites,
+  features,
   profiles,
   inputs,
   catalog,
@@ -13,7 +14,7 @@ in {
       inputs.nixflix.nixosModules.default
       inputs.self.modules.nixos.nixflix-cleanuparr
 
-      profiles.common.remote-builder
+      features.nixos.remote-builder
       profiles.nixos.fs.zfs
       profiles.nixos.https-certificate-issuer
       profiles.nixos.catalog-vhosts

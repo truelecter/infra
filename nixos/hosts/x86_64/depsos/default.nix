@@ -1,5 +1,6 @@
 {
   suites,
+  features,
   profiles,
   catalog,
   ...
@@ -8,7 +9,7 @@
     suites.base
     ++ suites.minecraft-server
     ++ [
-      profiles.common.remote-builder
+      features.nixos.remote-builder
       profiles.nixos.https-certificate-issuer
       profiles.nixos.catalog-vhosts
 

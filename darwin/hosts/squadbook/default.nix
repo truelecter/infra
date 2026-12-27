@@ -1,7 +1,6 @@
 {
   suites,
   features,
-  profiles,
   users,
   ...
 }: {
@@ -12,8 +11,8 @@
     ++ [
       features.darwin.gpg
 
-      profiles.common.remote-builder
-      profiles.common.build-machines
+      features.darwin.remote-builder
+      features.darwin.build-machines
 
       users.darwin."andrii.panasiuk"
 

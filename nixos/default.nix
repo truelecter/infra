@@ -11,8 +11,8 @@
       (with profiles; [
         features.nixos.nix-settings
         features.nixos.shell-basics
-        common.caches
-        common.networking.tailscale
+        features.nixos.caches
+        features.nixos.tailscale
 
         nixos.core
         nixos.secrets.common
@@ -22,7 +22,7 @@
       ]);
 
     _3d-printing = with profiles; [
-      common.networking.tailscale
+      features.nixos.tailscale
       nixos.faster-linux
       nixos.minimize
       nixos.secrets.wifi
@@ -80,8 +80,8 @@
       [
         features.nixos.nix-settings
         features.nixos.shell-basics
-        common.caches
-        common.networking.tailscale
+        features.nixos.caches
+        features.nixos.tailscale
 
         nixos.core
 

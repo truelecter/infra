@@ -1,6 +1,7 @@
 {
   inputs,
   suites,
+  features,
   profiles,
   pkgs,
   lib,
@@ -9,7 +10,7 @@
   imports =
     suites.wsl
     ++ [
-      profiles.common.build-machines
+      features.nixos.build-machines
 
       ./secrets.nix
       ./bluetooth.nix

@@ -1,6 +1,6 @@
 {
   inputs,
-  profiles,
+  features,
   suites,
   users,
   ...
@@ -10,9 +10,9 @@
     ++ suites.editors
     ++ suites.system-preferences
     ++ [
-      profiles.common.remote-builder
-      profiles.common.build-machines
-      profiles.darwin.rdp
+      features.darwin.remote-builder
+      features.darwin.build-machines
+      features.darwin.parsec
 
       users.darwin.truelecter
 
@@ -20,7 +20,6 @@
     ];
 
   _module.args = {
-    inherit profiles;
     nixpkgs = inputs.nixos;
   };
 

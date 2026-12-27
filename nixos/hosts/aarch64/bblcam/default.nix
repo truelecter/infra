@@ -1,13 +1,14 @@
 {
   suites,
+  features,
   profiles,
   users,
   ...
 }: {
   imports =
     [
-      profiles.common.caches
-      profiles.common.networking.tailscale
+      features.nixos.caches
+      features.nixos.tailscale
 
       profiles.nixos.core
       profiles.nixos.secrets.common

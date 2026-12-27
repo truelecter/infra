@@ -4,31 +4,30 @@
   lib,
   ...
 }: let
-  inherit (self) features profiles users;
+  inherit (self) features users;
 
-  suites = self.lib.buildSuites (_suites: {
-    base = with profiles; [
-      features.darwin.nix-settings
-      features.darwin.shell-basics
-      common.caches
-      features.darwin.fonts
-      common.networking.tailscale
-
-      darwin.core
-      darwin.security.pam
-      features.darwin.one-password
-      features.darwin.telegram
-      darwin.secrets
-      darwin.lan-dns
+  suites = self.lib.buildSuites (_: {
+    base = with features.darwin; [
+      base
+      nix-settings
+      shell-basics
+      caches
+      fonts
+      tailscale
+      homebrew
+      sops
+      sudo-touch-id
+      one-password
+      telegram
+      lan-dns
     ];
 
     editors = [
       features.darwin.sublime-text
     ];
 
-    system-preferences = with profiles.darwin.system-preferences; [
-      firewall
-      general
+    system-preferences = [
+      features.darwin.system-preferences
     ];
   });
 
@@ -42,13 +41,13 @@
   in {
     ${hostname} = darwin.lib.darwinSystem {
       specialArgs = {
-        inherit inputs features profiles suites users;
+        inherit inputs features suites users;
+        inherit (self) profiles;
         inherit (self) catalog overlays;
       };
       modules =
         [
           home.darwinModules.home-manager
-          inputs.nix-homebrew.darwinModules.nix-homebrew
         ]
         ++ [
           (
