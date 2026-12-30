@@ -7,12 +7,15 @@ alwaysApply: true
 
 Before every `ask` form, including follow-ups, re-asks, confirmations, and GSD gray areas and checkpoints:
 
-1. Call `say` with each question and its options in Markdown: a concrete example per option (code snippet, JSON shape, command, or a real ticket or file) and the trade-off.
-2. In your next response, never the same one as `say`, call `ask` with short labels only: a letter or keyword plus a few words, no trade-offs.
+1. Call `say` on its own. It takes no text. Without it, your explanation ends the run and no form opens.
+2. Write each question and its options as your normal reply, in Markdown: a concrete example per option (code snippet, JSON shape, command, or a real ticket or file) and the trade-off. End your turn there, with no tool call.
+3. You are resumed at once: call `ask` with short labels only, a letter or keyword plus a few words, no trade-offs. Don't repeat the explanation.
+
+Open todos and running background jobs don't change this: don't drop todos or wait for jobs first.
 
 Text in thinking, or reply text written after a tool result in the same message as the form, is not shown to the user (Opus 5.5 and Fable 5.x replace it with a summary), so it doesn't count as the explanation.
 
-Example `say` text, then labels `"A: typed fields" | "B: opaque str" | "C: {kind, id, attrs}"`:
+Example explanation, then labels `"A: typed fields" | "B: opaque str" | "C: {kind, id, attrs}"`:
 
 ```
 A, typed: ApplyHandle(kind="ssm_command", id=..., region=...): half the fields empty per kind.
