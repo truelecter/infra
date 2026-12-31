@@ -35,7 +35,7 @@ This flake is configured using [flake-parts](https://github.com/hercules-ci/flak
     - **squadbook** - Main workstation
     - **tl-mm4** - aarch64-darwin and aarch64-linux builder
 - `/home` - Home-manager configurations
-  - `/home/users/standalone` - Homes for Macs without nix-darwin (`homeConfigurations`)
+  - `/home/users/darwin`, `/home/users/linux` - Self-contained homes, attached to accounts by the hosts. Can also be used on their own (`homeConfigurations`)
 - `/parts` - flake-parts modules
   - `/parts/catalog` - Host catalog: networks, hosts, external devices, services and domains shared by host configs, deploy-rs, CI, topology and terranix (`nix eval --json .#catalog`)
   - `/parts/raspberry-pi` - Raspberry Pi specific configurations
@@ -95,16 +95,18 @@ darwin-rebuild switch --flake .#<hostname>
 deploy --skip-checks '.#<hostname>'
 ```
 
-### Standalone Home Manager
+### Home Manager Only
 
-For Macs where nix-darwin is not an option, such as company-managed ones. macOS preferences are Home Manager modules shared with the Darwin hosts; anything that needs root (firewall, login window, PAM) is only in the nix-darwin ones. Apps missing from nixpkgs come from Homebrew: install it from <https://brew.sh> before the first switch. Homebrew packages that are not declared get uninstalled.
+Every home in `/home/users` is also available as `<username>@darwin` or `<username>@linux` (x86_64), for machines without nix-darwin or NixOS, such as company-managed ones. It then also gets what the system configuration would provide (the `systemless` suites in `home/default.nix`).
+
+On Macs, anything that needs root (firewall, login window, PAM) is left out. Apps missing from nixpkgs come from Homebrew: install it from <https://brew.sh> before the first switch. Homebrew packages that are not declared get uninstalled.
 
 ```bash
 # First time
-nix run github:nix-community/home-manager/release-26.11 -- switch -b bak --flake .#<username>
+nix run github:nix-community/home-manager/release-26.11 -- switch -b bak --flake .#<username>@<platform>
 
 # Later
-home-manager switch -b bak --flake .#<username>
+home-manager switch -b bak --flake .#<username>@<platform>
 ```
 
 ### Cloudflare, Tailscale and MikroTik

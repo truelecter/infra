@@ -4,19 +4,18 @@
   lib,
   ...
 }: let
-  inherit (self) profiles users;
+  inherit (self) profiles;
 
   suites = self.lib.buildSuites (suites: {
-    base =
-      (with profiles.nixos; [
-        os.nixos.base
-        nix.settings
-        shell.basics
-        nix.caches
-        networking.tailscale
-        security.root-password
-      ])
-      ++ [users.nixos.truelecter];
+    base = with profiles.nixos; [
+      os.nixos.base
+      nix.settings
+      shell.basics
+      nix.caches
+      networking.tailscale
+      security.root-password
+      os.nixos.truelecter
+    ];
 
     _3d-printing = with profiles.nixos; [
       networking.tailscale
@@ -61,7 +60,7 @@
   in {
     ${hostname} = nixpkgs.lib.nixosSystem {
       specialArgs = {
-        inherit inputs profiles suites users;
+        inherit inputs profiles suites;
         inherit (self) catalog overlays;
       };
       modules =
@@ -69,6 +68,7 @@
         # ++
         [
           home.nixosModules.home-manager
+          profiles.nixos.home-manager
           profiles.nixos.catppuccin
           nix-topology.nixosModules.default
           ncro.nixosModules.ncro

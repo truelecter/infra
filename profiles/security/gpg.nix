@@ -1,19 +1,4 @@
 {
-  # The system-wide agent of nix-darwin.
-  flake.modules.darwin."security/gpg" = {pkgs, ...}: {
-    environment.systemPackages = [
-      pkgs.gnupg
-    ];
-
-    programs.gnupg = {
-      agent = {
-        enable = true;
-        enableSSHSupport = true;
-      };
-      # scdaemonSettings = { disable-ccid = true; };
-    };
-  };
-
   flake.modules.homeManager = {
     "security/gpg" = {
       config,
@@ -27,7 +12,7 @@
       '';
     in {
       home.file = {
-        # services.gpg-agent writes this file itself; nix-darwin's agent only reads it.
+        # services.gpg-agent writes this file itself.
         ".gnupg/gpg-agent.conf" = lib.mkIf (!config.services.gpg-agent.enable) {
           text = "pinentry-program ${pinentry}\n";
         };
@@ -37,7 +22,6 @@
       services.gpg-agent.extraConfig = "pinentry-program ${pinentry}";
     };
 
-    # For homes without a system-wide agent.
     "security/gpg-agent" = {pkgs, ...}: {
       home.packages = [pkgs.gnupg];
 

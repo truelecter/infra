@@ -1,4 +1,16 @@
-{
+{self, ...}: {
+  # For any coding agent, whoever installs it.
+  flake.modules.homeManager."dev/agent-tools" = {pkgs, ...}: {
+    home.packages = with pkgs; [
+      openspec
+      ripgrep
+      nodejs
+      fd
+      (python3.withPackages (ps: [ps.pip]))
+      uv
+    ];
+  };
+
   flake.modules.homeManager."dev/ai" = {
     config,
     pkgs,
@@ -6,28 +18,10 @@
     ...
   }: let
     searxngServer = config.services.searxng.settings.server;
-    toolkits = with pkgs; [
-      openspec
-    ];
-
-    pythonWithPackages = pkgs.python3.withPackages (ps: [
-      ps.pip
-    ]);
-
-    # Common tools expected by agents
-    commonTools = with pkgs; [
-      ripgrep
-      nodejs
-      fd
-      pythonWithPackages
-      uv
-    ];
 
     gsdAgents = role: names: lib.genAttrs (map (name: "gsd-${name}") names) (_: "@${role}");
   in {
-    home.packages =
-      toolkits
-      ++ commonTools;
+    imports = [self.profiles.homeManager.dev.agent-tools];
 
     # Local SearXNG backs OMP's web_search; JSON output is what OMP's provider queries.
     services.searxng = {
@@ -187,8 +181,9 @@
     };
 
     # Paseo daemon settings merged into ~/.paseo/config.json, and its plugins (from the ai input).
-    # `daemon.hostnames` is left to the tailscale-listener plugin, which writes it. The model for
-    # title generation (`agents.metadataGeneration`) is per user, next to the user's OMP models.
+    # `daemon.hostnames` is left to the tailscale-listener plugin, which writes it. Per user: the
+    # Claude Code and Grok Build providers, and the model for title generation
+    # (`agents.metadataGeneration`), next to the user's OMP models.
     programs.paseo = {
       enable = true;
       desktop.enable = true;
@@ -202,7 +197,7 @@
           browserTools.enabled = true;
           enableTerminalAgentHooks = true;
           # Empty on purpose: the retitle rules live in the `set_title` tool of the paseo-tools OMP
-          # extension (OMP is the only enabled provider). The sync keeps keys missing here, so clear it.
+          # extension. The sync keeps keys missing here, so clear it.
           appendSystemPrompt = "";
           terminalProfiles = [
             {
@@ -219,15 +214,13 @@
         pluginsEnabled = true;
         agents = {
           providers = {
-            cursor = {
+            grok = {
               extends = "acp";
-              label = "Cursor";
-              description = "Cursor's coding agent";
-              command = ["cursor-agent" "acp"];
+              label = "Grok Build";
+              description = "SpaceXSI's coding agent, formerly Cursor";
+              command = ["grok" "agent" "stdio"];
               env = {};
-              enabled = false;
             };
-            claude.enabled = false;
             codex.enabled = false;
             copilot.enabled = false;
             pi.enabled = false;
@@ -251,7 +244,6 @@
         project-groups = {};
         # macOS only: it samples top, vm_stat, and lsof (the package doesn't exist on Linux).
         system-health = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {};
-        tailscale-listener = {};
         todowrite2-tasks.enabled = false;
         workspace-title-sync = {};
       };

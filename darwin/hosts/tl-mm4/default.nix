@@ -2,7 +2,7 @@
   inputs,
   profiles,
   suites,
-  users,
+  homes,
   ...
 }: {
   imports =
@@ -13,8 +13,7 @@
       profiles.darwin.nix.remote-builder
       profiles.darwin.nix.build-machines
       profiles.darwin.apps.parsec
-
-      users.darwin.truelecter
+      profiles.darwin.security.truelecter-ssh-keys
 
       ./aarch-builder.nix
     ];
@@ -51,4 +50,5 @@
   system.stateVersion = 5;
 
   system.primaryUser = "truelecter";
+  home-manager.users.truelecter = homes.darwin.truelecter;
 }

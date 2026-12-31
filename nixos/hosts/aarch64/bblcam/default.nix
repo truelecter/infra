@@ -1,7 +1,6 @@
 {
   suites,
   profiles,
-  users,
   ...
 }: {
   imports =
@@ -11,8 +10,7 @@
 
       profiles.nixos.os.nixos.base
       profiles.nixos.security.root-password
-
-      users.nixos.truelecter
+      profiles.nixos.os.nixos.truelecter
     ]
     ++ suites._3d-printing
     ++ [profiles.nixos.hardware.raspberry-pi.rpi02]

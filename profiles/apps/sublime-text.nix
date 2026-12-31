@@ -1,11 +1,7 @@
 {self, ...}: let
   cask.homebrew.casks = ["sublime-text"];
 in {
-  flake.modules.darwin."apps/sublime-text" = {
-    imports = [cask];
-
-    home-manager.sharedModules = [self.profiles.homeManager.apps.sublime-text];
-  };
+  flake.modules.darwin."apps/sublime-text" = cask;
 
   flake.modules.homeManager = {
     # File associations.
@@ -25,9 +21,8 @@ in {
     };
 
     # For homes without nix-darwin.
-    "apps/sublime-text-standalone".imports = [
+    "apps/sublime-text-systemless".imports = [
       self.profiles.homeManager.os.macos.homebrew
-      self.profiles.homeManager.apps.sublime-text
       cask
     ];
   };

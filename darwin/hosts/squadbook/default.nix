@@ -1,7 +1,7 @@
 {
   suites,
   profiles,
-  users,
+  homes,
   ...
 }: {
   imports =
@@ -9,12 +9,8 @@
     ++ suites.editors
     ++ suites.system-preferences
     ++ [
-      profiles.darwin.security.gpg
-
       profiles.darwin.nix.remote-builder
       profiles.darwin.nix.build-machines
-
-      users.darwin."andrii.panasiuk"
 
       # ./aarch-builder.nix
     ];
@@ -39,4 +35,5 @@
   system.stateVersion = 4;
 
   system.primaryUser = "andrii.panasiuk";
+  home-manager.users."andrii.panasiuk" = homes.darwin."andrii.panasiuk";
 }

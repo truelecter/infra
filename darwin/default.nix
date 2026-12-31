@@ -4,7 +4,7 @@
   lib,
   ...
 }: let
-  inherit (self) profiles users;
+  inherit (self) profiles homes;
 
   suites = self.lib.buildSuites (_: {
     base = with profiles.darwin; [
@@ -41,17 +41,33 @@
   in {
     ${hostname} = darwin.lib.darwinSystem {
       specialArgs = {
-        inherit inputs profiles suites users;
+        inherit inputs profiles suites homes;
         inherit (self) catalog overlays;
       };
       modules =
         [
           home.darwinModules.home-manager
+          profiles.darwin.home-manager
         ]
         ++ [
           (
-            {lib, ...}: {
+            {
+              config,
+              lib,
+              pkgs,
+              ...
+            }: let
+              username = config.system.primaryUser;
+            in {
               networking.hostName = lib.mkDefault hostname;
+
+              users = {
+                users.${username} = {
+                  home = "/Users/${username}";
+                  shell = pkgs.zsh;
+                };
+                groups.keys.members = [username];
+              };
 
               # Locked refs keep the nixpkgs sources out of the closure, see lib/locked-ref.nix.
               nix.registry.nixpkgs.to = self.lib.lockedRef "nixpkgs";
@@ -60,7 +76,7 @@
               nixpkgs = {
                 hostPlatform = system;
 
-                overlays = [self.overlays.darwin];
+                overlays = [self.overlays.common];
 
                 config.allowUnfree = true;
               };
@@ -71,8 +87,8 @@
     };
   };
 in {
-  # Shared by the darwin hosts and the standalone homes (home/default.nix).
-  flake.overlays.darwin = lib.composeManyExtensions [
+  # Shared by the darwin hosts and `homeConfigurations` (home/default.nix).
+  flake.overlays.common = lib.composeManyExtensions [
     self.overlays.latest-packages
     self.overlays.common-external
     inputs.ai.overlays.default

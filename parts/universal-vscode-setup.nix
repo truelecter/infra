@@ -42,7 +42,13 @@
     config = let
       supportedDistributions = ["vscode" "vscodium" "cursor"];
       mkDistributionConfig = distribution: let
-        renderExtentions = nix4vscode.forVscodeVersion config.programs.${distribution}.package.vscodeVersion;
+        inherit (config.programs.${distribution}) package;
+        # Without a package, assume the installed editor is about as new as the packaged one.
+        versioned =
+          if package == null
+          then options.programs.${distribution}.package.default
+          else package;
+        renderExtentions = nix4vscode.forVscodeVersion versioned.vscodeVersion;
       in {
         programs.${distribution} = {
           profiles =
