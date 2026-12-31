@@ -12,6 +12,7 @@
     ++ [
       profiles.darwin.nix.remote-builder
       profiles.darwin.nix.build-machines
+      profiles.darwin.nix.github-actions-builder
       profiles.darwin.apps.parsec
       profiles.darwin.security.truelecter-ssh-keys
 

@@ -14,13 +14,14 @@ on:
   workflow_call:
 
 jobs:
-  # Both matrices come from the flake (parts/ci.nix): `ciMatrix.shared` lists the
-  # `ci.<system>.<name>` derivations, `ciMatrix.hosts` every NixOS and darwin host.
+  # The matrices come from the flake (parts/ci.nix): `ciMatrix.shared` lists the
+  # `ci.<system>.<name>` derivations, `ciMatrix.nixos` and `ciMatrix.darwin` the hosts.
   ci_matrix:
     runs-on: ubuntu-latest
     outputs:
       shared: ${{ steps.eval.outputs.shared }}
-      hosts: ${{ steps.eval.outputs.hosts }}
+      nixos: ${{ steps.eval.outputs.nixos }}
+      darwin: ${{ steps.eval.outputs.darwin }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -35,7 +36,8 @@ jobs:
         id: eval
         run: |
           echo "shared=$(nix eval --json .#ciMatrix.shared)" >> "$GITHUB_OUTPUT"
-          echo "hosts=$(nix eval --json .#ciMatrix.hosts)" >> "$GITHUB_OUTPUT"
+          echo "nixos=$(nix eval --json .#ciMatrix.nixos)" >> "$GITHUB_OUTPUT"
+          echo "darwin=$(nix eval --json .#ciMatrix.darwin)" >> "$GITHUB_OUTPUT"
 
   # Heavy derivations several hosts share, such as the kernel of the Raspberry
   # Pi hosts (`ci.<system>.shared-kernels` in nixos/default.nix). Each is built
@@ -78,14 +80,13 @@ jobs:
     if: ${{ !cancelled() && needs.ci_matrix.result == 'success' }}
     strategy:
       fail-fast: false
-      matrix: ${{ fromJSON(needs.ci_matrix.outputs.hosts) }}
+      matrix: ${{ fromJSON(needs.ci_matrix.outputs.nixos) }}
 
     runs-on: ${{ matrix.os }}
     steps:
       # Filesystem on /mnt for some reason has more space on GitHub action
       # runner than /
       - name: Bind mount /nix
-        if: ${{ ! startsWith(matrix.os, 'macos') }}
         run: |
           sudo mkdir /mnt/nix /nix
           sudo chmod 0755 /nix
@@ -100,86 +101,94 @@ jobs:
           attic-push-token: ${{ secrets.ATTIC_PUSH_TOKEN }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Tailscale
-        if: ${{ startsWith(matrix.os, 'macos') }}
-        uses: tailscale/github-action@v4
+      - name: Build system configuration
+        run: nix build --keep-going -L ".#${{ matrix.attr }}"
+
+  build_darwin:
+    name: build_darwin (${{ matrix.hostname }})
+    needs: [ci_matrix]
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.ci_matrix.outputs.darwin) }}
+
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Prepare build environment
+        uses: ./.github/actions/prepare-build-environment
         with:
-          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
-          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
-          tags: tag:ci
-          ping: tl-mm4
+          attic-push-token: ${{ secrets.ATTIC_PUSH_TOKEN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
 
-      # On macOS the Tailscale action points the system DNS at MagicDNS
-      # (100.100.100.100) and has no input to turn that off. That resolver
-      # doesn't forward public names (since Tailscale 1.104.2), so Nix can't
-      # reach any cache and the runner can't renew its job lease, which
-      # cancels the job. Pin the builder in /etc/hosts and restore the
-      # runner's own DNS. See tailscale/github-action#315.
-      - name: Restore runner DNS
-        if: ${{ startsWith(matrix.os, 'macos') }}
-        run: |
-          builder_ip=$(tailscale ip -4 tl-mm4)
-          echo "$builder_ip tl-mm4" | sudo tee -a /etc/hosts
-          sudo networksetup -setdnsservers Ethernet Empty
-          sudo networksetup -setsearchdomains Ethernet Empty
-          sudo dscacheutil -flushcache
-          sudo killall -HUP mDNSResponder
-          curl -fsS --retry 3 -o /dev/null https://cache.nixos.org/nix-cache-info
-
-      - name: Create aarch64-linux builder
-        if: ${{ startsWith(matrix.os, 'macos') }}
-        env:
-          BUILDER_PK: ${{secrets.AARCH64_BUILDER_PK}}
-          BUILDER_HOST: tl-mm4
-        run: |
-          BUILDER_PORT=$(nix eval --json ".#catalog.hosts.$BUILDER_HOST.linuxBuilder.sshPort")
-
-          echo "$BUILDER_PK" | sudo tee /etc/nix/builder_ed25519 > /dev/null
-          sudo chmod 600 /etc/nix/builder_ed25519
-
-          sudo mkdir -p /var/root/.ssh
-          # Scan only the ed25519 key, the one ssh uses (HostKeyAlgorithms below).
-          # A scan of every key type opens several connections at once, and the
-          # VM's sshd drops some of them ("Broken pipe"), so it can come back with
-          # only the RSA key or none. ssh-keyscan also prints a `# host SSH-2.0-...`
-          # comment per connection on stdout, so check for the key line itself.
-          for attempt in 1 2 3 4 5; do
-            keys=$(ssh-keyscan -H -t ed25519 -p "$BUILDER_PORT" "$BUILDER_HOST" 2>/dev/null | grep ' ssh-ed25519 ' || true)
-            [ -n "$keys" ] && break
-            echo "ssh-keyscan returned no ed25519 key (attempt $attempt), retrying"
-            sleep $((attempt * 5))
-          done
-          [ -n "$keys" ] || { echo "::error::no ed25519 host key from $BUILDER_HOST:$BUILDER_PORT"; exit 1; }
-          echo "$keys" | sudo tee -a /var/root/.ssh/known_hosts > /dev/null
-
-          mkdir -p /etc/ssh/
-          echo "Host linux-builder"                           | sudo tee -a /etc/ssh/ssh_config
-          echo "  Hostname $BUILDER_HOST"                     | sudo tee -a /etc/ssh/ssh_config > /dev/null
-          echo "  Port $BUILDER_PORT"                         | sudo tee -a /etc/ssh/ssh_config
-          echo "  HostKeyAlias [$BUILDER_HOST]:$BUILDER_PORT" | sudo tee -a /etc/ssh/ssh_config > /dev/null
-          echo "  HostKeyAlgorithms ssh-ed25519"              | sudo tee -a /etc/ssh/ssh_config > /dev/null
-          echo "  IdentityFile /etc/nix/builder_ed25519"      | sudo tee -a /etc/ssh/ssh_config
-          echo "  User gha-builder"                           | sudo tee -a /etc/ssh/ssh_config
-
-          echo "ssh://linux-builder aarch64-linux /etc/nix/builder_ed25519 4 40 nixos-test,benchmark,kvm,big-parallel - -" | sudo tee /etc/nix/machines
-
-          sudo nix store info --store ssh://linux-builder
+      - name: Set up builders
+        uses: ./.github/actions/tl-mm4-builders
+        with:
+          builder-key: ${{ secrets.AARCH64_BUILDER_PK }}
+          ts-oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          ts-oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
 
       - name: Build system configuration
         run: nix build --keep-going -L ".#${{ matrix.attr }}"
 
+  # GitHub cancels a job it finds no macOS runner for: build on tl-mm4 instead.
+  # A host that did get a runner is already in Attic, so it only downloads.
+  build_darwin_fallback:
+    name: build_darwin_fallback (${{ matrix.hostname }})
+    needs: [ci_matrix, build_darwin]
+    if: ${{ always() && needs.build_darwin.result == 'cancelled' }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.ci_matrix.outputs.darwin) }}
+
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Bind mount /nix
+        run: |
+          sudo mkdir /mnt/nix /nix
+          sudo chmod 0755 /nix
+          sudo mount --bind /mnt/nix /nix
+
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Prepare build environment
+        uses: ./.github/actions/prepare-build-environment
+        with:
+          attic-push-token: ${{ secrets.ATTIC_PUSH_TOKEN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up builders
+        uses: ./.github/actions/tl-mm4-builders
+        with:
+          builder-key: ${{ secrets.AARCH64_BUILDER_PK }}
+          ts-oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          ts-oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          darwin: "true"
+
+      - name: Build system configuration
+        run: nix build --keep-going --no-link -L --builders-use-substitutes ".#${{ matrix.attr }}"
+
   hosts_aggregated:
     if: ${{ always() }}
     runs-on: ubuntu-latest
-    needs: [ci_matrix, build_shared, build_system]
+    needs:
+      [
+        ci_matrix,
+        build_shared,
+        build_system,
+        build_darwin,
+        build_darwin_fallback,
+      ]
     steps:
       - run: exit 1
         # see https://stackoverflow.com/a/67532120/4907315
         # build_shared is skipped when there is nothing shared to build.
         if: >-
           ${{
-            contains(needs.*.result, 'failure')
-            || contains(needs.*.result, 'cancelled')
-            || needs.ci_matrix.result != 'success'
+            needs.ci_matrix.result != 'success'
+            || contains(fromJSON('["failure", "cancelled"]'), needs.build_shared.result)
             || needs.build_system.result != 'success'
+            || (needs.build_darwin.result != 'success' && needs.build_darwin_fallback.result != 'success')
           }}

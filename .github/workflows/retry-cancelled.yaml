@@ -1,0 +1,33 @@
+name: Retry jobs without a runner
+on:
+  workflow_run:
+    workflows:
+      - Build machine configurations
+      - Build devshell
+    types: [completed]
+
+permissions:
+  actions: write
+
+jobs:
+  retry:
+    # A run cancelled by hand ends as `cancelled`, not `failure`.
+    if: ${{ github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.run_attempt < 3 }}
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN: repos/${{ github.repository }}/actions/runs/${{ github.event.workflow_run.id }}
+    steps:
+      # GitHub cancels a job it finds no runner for; such a job has no runner name.
+      - name: Look for jobs that never got a runner
+        id: jobs
+        run: |
+          count=$(gh api --paginate "$RUN/jobs?filter=latest&per_page=100" \
+            --jq '.jobs[] | select(.conclusion == "cancelled" and (.runner_name // "") == "") | .id' | wc -l)
+          echo "count=$((count))" >> "$GITHUB_OUTPUT"
+
+      - name: Retry in 30 minutes
+        if: ${{ steps.jobs.outputs.count != '0' }}
+        run: |
+          sleep 30m
+          gh api --method POST "$RUN/rerun-failed-jobs"

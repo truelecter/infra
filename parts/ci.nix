@@ -1,12 +1,13 @@
 # CI-only derivations, exposed as `ci.<system>.<name>`. Kept out of `packages`,
 # so `nix flake check` and `nix flake show` skip them.
 #
-# .github/workflows/build-hosts.yaml reads two GitHub Actions matrices with
+# .github/workflows/build-hosts.yaml reads three GitHub Actions matrices with
 # `nix eval --json .#ciMatrix.<name>`:
 # - `ciMatrix.shared`: every `ci.<system>.<name>` derivation, built and pushed
 #   to Attic before the hosts, so the host builds substitute them. Add heavy
 #   packages that several hosts share here.
-# - `ciMatrix.hosts`: every NixOS and darwin host with `catalog.hosts.<name>.ci.build`.
+# - `ciMatrix.nixos` and `ciMatrix.darwin`: every host of that kind with
+#   `catalog.hosts.<name>.ci.build`.
 {
   lib,
   config,
@@ -29,12 +30,12 @@
     ];
 
   sharedEntries = lib.concatLists (lib.mapAttrsToList (system: derivations:
-    map (name: {
-      inherit name system;
-      os = runnerFor "ci.${system}.${name}" system;
-      attr = "ci.${system}.${name}";
-    }) (lib.attrNames derivations))
-  self.ci);
+      map (name: {
+        inherit name system;
+        os = runnerFor "ci.${system}.${name}" system;
+        attr = "ci.${system}.${name}";
+      }) (lib.attrNames derivations))
+    self.ci);
 in {
   options = {
     perSystem = flake-parts-lib.mkPerSystemOption {
@@ -70,9 +71,8 @@ in {
     flake.ciMatrix = {
       shared.include = sharedEntries;
 
-      hosts.include =
-        hostEntries "nixosConfigurations" self.nixosConfigurations
-        ++ hostEntries "darwinConfigurations" self.darwinConfigurations;
+      nixos.include = hostEntries "nixosConfigurations" self.nixosConfigurations;
+      darwin.include = hostEntries "darwinConfigurations" self.darwinConfigurations;
     };
   };
 }

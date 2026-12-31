@@ -1,0 +1,94 @@
+name: Set up tl-mm4 as Nix builder
+description: Join the tailnet and use tl-mm4's Linux builder VM, and optionally tl-mm4 itself, as remote builders
+inputs:
+  builder-key:
+    description: Private SSH key of gha-builder (AARCH64_BUILDER_PK)
+    required: true
+  ts-oauth-client-id:
+    description: Tailscale OAuth client ID
+    required: true
+  ts-oauth-secret:
+    description: Tailscale OAuth secret
+    required: true
+  darwin:
+    description: Build aarch64-darwin on tl-mm4 too, for runners that aren't Macs
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - name: Tailscale
+      uses: tailscale/github-action@v4
+      with:
+        oauth-client-id: ${{ inputs.ts-oauth-client-id }}
+        oauth-secret: ${{ inputs.ts-oauth-secret }}
+        tags: tag:ci
+        ping: tl-mm4
+
+    # On macOS the Tailscale action points the system DNS at MagicDNS
+    # (100.100.100.100) and has no input to turn that off. That resolver
+    # doesn't forward public names (since Tailscale 1.104.2), so Nix can't
+    # reach any cache and the runner can't renew its job lease, which
+    # cancels the job. Restore the runner's own DNS; the builder is pinned in
+    # /etc/hosts below. See tailscale/github-action#315.
+    - name: Restore runner DNS
+      if: ${{ runner.os == 'macOS' }}
+      shell: bash
+      run: |
+        sudo networksetup -setdnsservers Ethernet Empty
+        sudo networksetup -setsearchdomains Ethernet Empty
+        sudo dscacheutil -flushcache
+        sudo killall -HUP mDNSResponder
+        curl -fsS --retry 3 -o /dev/null https://cache.nixos.org/nix-cache-info
+
+    - name: Configure builders
+      shell: bash
+      env:
+        BUILDER_PK: ${{ inputs.builder-key }}
+        BUILDER_HOST: tl-mm4
+        DARWIN: ${{ inputs.darwin }}
+      run: |
+        echo "$(tailscale ip -4 "$BUILDER_HOST") $BUILDER_HOST" | sudo tee -a /etc/hosts
+
+        root_ssh=~root/.ssh
+        key=/etc/nix/builder_ed25519
+        vm_port=$(nix eval --json ".#catalog.hosts.$BUILDER_HOST.linuxBuilder.sshPort")
+
+        echo "$BUILDER_PK" | sudo tee "$key" > /dev/null
+        sudo chmod 600 "$key"
+        sudo mkdir -p "$root_ssh" /etc/ssh
+
+        # Usage: add_builder <alias> <port> <store scheme> <system> <features>
+        add_builder() {
+          # Scan only the ed25519 key, the one ssh uses (HostKeyAlgorithms below).
+          # A scan of every key type opens several connections at once, and the
+          # VM's sshd drops some of them ("Broken pipe"), so it can come back with
+          # only the RSA key or none. ssh-keyscan also prints a `# host SSH-2.0-...`
+          # comment per connection on stdout, so check for the key line itself.
+          local keys="" attempt
+          for attempt in 1 2 3 4 5; do
+            keys=$(ssh-keyscan -t ed25519 -p "$2" "$BUILDER_HOST" 2>/dev/null | awk -v name="$1" '$2 == "ssh-ed25519" { print name, $2, $3 }' || true)
+            [ -n "$keys" ] && break
+            echo "ssh-keyscan returned no ed25519 key (attempt $attempt), retrying"
+            sleep $((attempt * 5))
+          done
+          [ -n "$keys" ] || { echo "::error::no ed25519 host key from $BUILDER_HOST:$2"; return 1; }
+          echo "$keys" | sudo tee -a "$root_ssh/known_hosts" > /dev/null
+
+          printf '%s\n' \
+            "Host $1" \
+            "  Hostname $BUILDER_HOST" \
+            "  Port $2" \
+            "  HostKeyAlias $1" \
+            "  HostKeyAlgorithms ssh-ed25519" \
+            "  IdentityFile $key" \
+            "  User gha-builder" | sudo tee -a /etc/ssh/ssh_config > /dev/null
+
+          echo "$3://$1 $4 $key 4 40 $5 - -" | sudo tee -a /etc/nix/machines
+          sudo nix store info --store "$3://$1"
+        }
+
+        add_builder linux-builder "$vm_port" ssh aarch64-linux nixos-test,benchmark,kvm,big-parallel
+        if [ "$DARWIN" = true ]; then
+          add_builder darwin-builder 22 ssh-ng aarch64-darwin apple-virt,benchmark,big-parallel,nixos-test
+        fi

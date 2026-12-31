@@ -5,14 +5,8 @@ on:
 
 jobs:
   build_shell:
-    strategy:
-      fail-fast: false
-      matrix:
-        os:
-          - ubuntu-22.04
-          - macos-26
-    runs-on: ${{ matrix.os }}
-    steps:
+    runs-on: ubuntu-22.04
+    steps: &build_shell_steps
       - name: Checkout repository
         uses: actions/checkout@v7
 
@@ -26,16 +20,45 @@ jobs:
         run: |
           nix develop --command "menu"
 
+  build_shell_macos:
+    runs-on: macos-26
+    steps: *build_shell_steps
+
+  # GitHub cancels a job it finds no macOS runner for: build on tl-mm4 instead.
+  build_shell_macos_fallback:
+    needs: [build_shell_macos]
+    if: ${{ always() && needs.build_shell_macos.result == 'cancelled' }}
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Prepare build environment
+        uses: ./.github/actions/prepare-build-environment
+        with:
+          attic-push-token: ${{ secrets.ATTIC_PUSH_TOKEN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up builders
+        uses: ./.github/actions/tl-mm4-builders
+        with:
+          builder-key: ${{ secrets.AARCH64_BUILDER_PK }}
+          ts-oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          ts-oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          darwin: "true"
+
+      - name: Build shell
+        run: nix build --no-link -L --builders-use-substitutes .#devShells.aarch64-darwin.default
+
   shells_aggregated:
     if: ${{ always() }}
     runs-on: ubuntu-latest
-    needs: [build_shell]
+    needs: [build_shell, build_shell_macos, build_shell_macos_fallback]
     steps:
       - run: exit 1
         # see https://stackoverflow.com/a/67532120/4907315
         if: >-
           ${{
-            contains(needs.*.result, 'failure')
-            || contains(needs.*.result, 'cancelled')
-            || contains(needs.*.result, 'skipped')
+            needs.build_shell.result != 'success'
+            || (needs.build_shell_macos.result != 'success' && needs.build_shell_macos_fallback.result != 'success')
           }}
