@@ -21,6 +21,7 @@
     ...
   }: let
     searxngServer = config.services.searxng.settings.server;
+    ompEnabled = config.programs.oh-my-pi.enable;
 
     gsdAgents = role: names: lib.genAttrs (map (name: "gsd-${name}") names) (_: "@${role}");
   in {
@@ -28,7 +29,7 @@
 
     # Local SearXNG backs OMP's web_search; JSON output is what OMP's provider queries.
     services.searxng = {
-      enable = true;
+      enable = ompEnabled;
       settings = {
         server = {
           bind_address = "127.0.0.1";
@@ -41,7 +42,7 @@
     };
 
     programs.oh-my-pi = {
-      enable = true;
+      enable = lib.mkDefault true;
 
       # Loaded in this order. aws-profile does nothing unless OMP_BEDROCK_AWS_PROFILE is set, and
       # must run before anything calls Bedrock.
@@ -202,7 +203,7 @@
           # Empty on purpose: the retitle rules live in the `set_title` tool of the paseo-tools OMP
           # extension. The sync keeps keys missing here, so clear it.
           appendSystemPrompt = "";
-          terminalProfiles = [
+          terminalProfiles = lib.optionals ompEnabled [
             {
               id = "profile_mum3f4d9_qfk51hlr8v";
               name = "omp";
@@ -227,7 +228,7 @@
             codex.enabled = false;
             copilot.enabled = false;
             pi.enabled = false;
-            omp.enabled = true;
+            omp.enabled = ompEnabled;
             opencode.enabled = false;
           };
           skills.selection = {
@@ -242,8 +243,8 @@
         backlog = {};
         beautiful-chat = {};
         catppuccin-mocha = {};
-        gsd-watch = {};
-        omp-usage = {};
+        gsd-watch = lib.mkIf ompEnabled {};
+        omp-usage = lib.mkIf ompEnabled {};
         project-groups = {};
         # macOS only: it samples top, vm_stat, and lsof (the package doesn't exist on Linux).
         system-health = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {};

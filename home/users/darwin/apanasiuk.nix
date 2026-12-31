@@ -8,6 +8,8 @@
 
   home.stateVersion = "26.11";
 
+  programs.oh-my-pi.enable = false;
+
   # The company installs Grok Build (formerly Cursor) and Claude Code.
   programs.cursor.package = null;
   programs.paseo.settings.agents.providers = {
