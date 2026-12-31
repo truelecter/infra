@@ -9,6 +9,9 @@
       (python3.withPackages (ps: [ps.pip]))
       uv
     ];
+
+    # Claude Code's and Grok's own installers put their commands here.
+    home.sessionPath = ["$HOME/.local/bin"];
   };
 
   flake.modules.homeManager."dev/ai" = {
