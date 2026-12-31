@@ -22,12 +22,22 @@
       services.gpg-agent.extraConfig = "pinentry-program ${pinentry}";
     };
 
-    "security/gpg-agent" = {pkgs, ...}: {
+    "security/gpg-agent" = {
+      lib,
+      pkgs,
+      ...
+    }: {
       home.packages = [pkgs.gnupg];
 
       services.gpg-agent = {
         enable = true;
         enableSshSupport = true;
+      };
+
+      # Home Manager runs `gpg-agent --supervised`, which can't use launchd sockets and exits.
+      launchd.agents.gpg-agent.config = {
+        ProgramArguments = lib.mkForce [(lib.getExe' pkgs.gnupg "gpg-connect-agent") "/bye"];
+        Sockets = lib.mkForce null;
       };
     };
   };
