@@ -25,8 +25,8 @@ in {
   # LITELLM_BASE_URL and LITELLM_API_KEY come from ~/.omp/agent/.env.
   programs.oh-my-pi = {
     # On its default LiteLLM route OMP ignores cacheRetention for Claude (5 minute cache) and
-    # offers no `max`. The thinking binding-controls beta also breaks through the proxy to Bedrock,
-    # which rejects it with a thinking.block_binding.prefix_mismatch_behavior error.
+    # offers no `max`. Binding controls are off by default for LiteLLM; without them Claude answers
+    # 400 when earlier context changes, instead of dropping the affected thinking blocks.
     models.providers.litellm.modelOverrides =
       lib.genAttrs (map (name: "global.anthropic.claude-${name}") [
         "opus-5-6"
@@ -41,7 +41,7 @@ in {
           efforts = ["low" "medium" "high" "xhigh" "max"];
         };
         compat.supportsLongCacheRetention = true;
-        compat.supportsThinkingBindingControls = false;
+        compat.supportsThinkingBindingControls = true;
       });
 
     settings = {
