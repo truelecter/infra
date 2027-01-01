@@ -44,10 +44,7 @@
     programs.oh-my-pi = {
       enable = lib.mkDefault true;
 
-      # Loaded in this order. aws-profile does nothing unless OMP_BEDROCK_AWS_PROFILE is set, and
-      # must run before anything calls Bedrock.
       extensions = with pkgs.omp-extensions; [
-        aws-profile
         mcp-ready
         paseo-tools
         say
@@ -74,6 +71,9 @@
         };
 
         providers.cacheRetention = "long";
+
+        # Bedrock is replaced by the LiteLLM proxy; ignore the models AWS creds still expose.
+        disabledProviders = ["amazon-bedrock"];
 
         # checkpoint/rewind let the agent drop exploration it no longer needs from its context.
         checkpoint.enabled = true;
@@ -244,7 +244,6 @@
         beautiful-chat = {};
         catppuccin-mocha = {};
         gsd-watch = lib.mkIf ompEnabled {};
-        omp-usage = lib.mkIf ompEnabled {};
         project-groups = {};
         # macOS only: it samples top, vm_stat, and lsof (the package doesn't exist on Linux).
         system-health = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {};
