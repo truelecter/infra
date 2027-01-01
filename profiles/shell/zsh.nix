@@ -130,11 +130,11 @@
     };
 
     home.file."${dotDirRel}/.zshrc".onChange = ''
-      run ${pkill} -USR1 zsh -u ${config.home.username}
+      run ${pkill} -USR1 -u ${config.home.username} zsh
     '';
 
     home.file."${dotDirRel}/.zshenv".onChange = ''
-      run ${pkill} -USR1 zsh -u ${config.home.username}
+      run ${pkill} -USR1 -u ${config.home.username} zsh
     '';
   };
 }
