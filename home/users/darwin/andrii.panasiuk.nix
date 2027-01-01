@@ -1,11 +1,15 @@
-{hmSuites, ...}: let
-  # Bedrock model ids with a thinking level: `opus55 "high"`.
-  bedrock = id: level: "amazon-bedrock/global.${id}:${level}";
-  opus56 = bedrock "anthropic.claude-opus-5-6";
-  opus48 = bedrock "anthropic.claude-opus-4-8";
-  sonnet56 = bedrock "anthropic.claude-sonnet-5-6";
-  fable52 = bedrock "anthropic.claude-fable-5-2";
-  gpt6 = name: bedrock "openai.gpt-6-${name}";
+{
+  hmSuites,
+  lib,
+  ...
+}: let
+  # LiteLLM model ids with a thinking level: `opus56 "high"`.
+  litellm = id: level: "litellm/global.${id}:${level}";
+  opus56 = litellm "anthropic.claude-opus-5-6";
+  opus48 = litellm "anthropic.claude-opus-4-8";
+  sonnet56 = litellm "anthropic.claude-sonnet-5-6";
+  fable52 = litellm "anthropic.claude-fable-5-2";
+  gpt6 = name: litellm "openai.gpt-6-${name}";
 in {
   imports =
     hmSuites.gpg-agent
@@ -17,8 +21,27 @@ in {
 
   home.stateVersion = "25.11";
 
-  # OMP on Amazon Bedrock: the roles routed to in profiles/dev/ai.nix, mapped to models.
+  # OMP on a LiteLLM proxy: the roles routed to in profiles/dev/ai.nix, mapped to models.
+  # LITELLM_BASE_URL and LITELLM_API_KEY come from ~/.omp/agent/.env.
   programs.oh-my-pi = {
+    # On its default LiteLLM route OMP ignores cacheRetention for Claude (5 minute cache) and
+    # offers no `max`.
+    models.providers.litellm.modelOverrides =
+      lib.genAttrs (map (name: "global.anthropic.claude-${name}") [
+        "opus-5-6"
+        "opus-4-8"
+        "sonnet-5-6"
+        "fable-5-2"
+        "haiku-5-5"
+      ]) (_: {
+        api = "anthropic-messages";
+        thinking = {
+          mode = "anthropic-adaptive";
+          efforts = ["low" "medium" "high" "xhigh" "max"];
+        };
+        compat.supportsLongCacheRetention = true;
+      });
+
     settings = {
       modelRoles = {
         default = opus56 "high";
@@ -43,7 +66,6 @@ in {
 
       retry.fallbackChains = {
         default = [(opus48 "high")];
-        # Opus 4.8 on Bedrock has no `xhigh` in the omp catalog.
         slow = [(opus48 "max")];
         plan = [(opus48 "max")];
         task = [(opus48 "medium")];
@@ -61,7 +83,7 @@ in {
   programs.paseo.settings.agents.metadataGeneration.providers = [
     {
       provider = "omp";
-      model = "amazon-bedrock/global.anthropic.claude-haiku-5-5";
+      model = "litellm/global.anthropic.claude-haiku-5-5";
       thinkingOptionId = "low";
     }
   ];
