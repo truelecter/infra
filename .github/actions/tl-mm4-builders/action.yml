@@ -85,7 +85,8 @@ runs:
             "  User gha-builder" | sudo tee -a /etc/ssh/ssh_config > /dev/null
 
           echo "$3://$1 $4 $key 4 40 $5 - -" | sudo tee -a /etc/nix/machines
-          sudo nix store info --store "$3://$1"
+          # `nix` is not on sudo's secure_path on the Linux fallback runner.
+          sudo "$(command -v nix)" store info --store "$3://$1"
         }
 
         add_builder linux-builder "$vm_port" ssh aarch64-linux nixos-test,benchmark,kvm,big-parallel
