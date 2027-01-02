@@ -36,12 +36,12 @@
             "name": null,
             "owner": "Locietta",
             "repo": "xanmod-kernel-WSL2",
-            "rev": "6.18.69-locietta-WSL2-xanmod2.1-lts",
-            "sha256": "sha256-5hLIXNTNQCZZMmv4M/rsHCADAbwjUd7dUgsUm1VVAZg=",
+            "rev": "6.18.71-locietta-WSL2-xanmod1.1-lts",
+            "sha256": "sha256-dakNPl9TlTPBEHt+3ebpsNw4hMxh1tkv9O3HOY6hvwY=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "6.18.69-locietta-WSL2-xanmod2.1-lts"
+        "version": "6.18.71-locietta-WSL2-xanmod1.1-lts"
     },
     "wsl2-ssh-pageant": {
         "cargoLock": null,
@@ -76,12 +76,12 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "6.18.69-xanmod1",
-            "sha256": "sha256-42BK3OtlAofFuVm6gc1DsIWJhNNzny8Kz5pGdsETLK4=",
+            "rev": "6.18.71-xanmod1",
+            "sha256": "sha256-n5YI/pDFgolru5SpgoYT5oqWe0pNDoEBvz3aJGojOgA=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://gitlab.com/xanmod/linux.git"
         },
-        "version": "6.18.69-xanmod1"
+        "version": "6.18.71-xanmod1"
     }
 }

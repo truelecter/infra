@@ -20,13 +20,13 @@
   };
   wsl-xanmod-lts = {
     pname = "wsl-xanmod-lts";
-    version = "6.18.69-locietta-WSL2-xanmod2.1-lts";
+    version = "6.18.71-locietta-WSL2-xanmod1.1-lts";
     src = fetchFromGitHub {
       owner = "Locietta";
       repo = "xanmod-kernel-WSL2";
-      rev = "6.18.69-locietta-WSL2-xanmod2.1-lts";
+      rev = "6.18.71-locietta-WSL2-xanmod1.1-lts";
       fetchSubmodules = false;
-      sha256 = "sha256-5hLIXNTNQCZZMmv4M/rsHCADAbwjUd7dUgsUm1VVAZg=";
+      sha256 = "sha256-dakNPl9TlTPBEHt+3ebpsNw4hMxh1tkv9O3HOY6hvwY=";
     };
   };
   wsl2-ssh-pageant = {
@@ -42,15 +42,15 @@
   };
   xanmod-lts = {
     pname = "xanmod-lts";
-    version = "6.18.69-xanmod1";
+    version = "6.18.71-xanmod1";
     src = fetchgit {
       url = "https://gitlab.com/xanmod/linux.git";
-      rev = "6.18.69-xanmod1";
+      rev = "6.18.71-xanmod1";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-42BK3OtlAofFuVm6gc1DsIWJhNNzny8Kz5pGdsETLK4=";
+      sha256 = "sha256-n5YI/pDFgolru5SpgoYT5oqWe0pNDoEBvz3aJGojOgA=";
     };
   };
 }
