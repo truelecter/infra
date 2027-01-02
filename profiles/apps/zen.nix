@@ -186,6 +186,8 @@
           # Zen
           "zen.workspaces.open-new-tab-if-last-unpinned-tab-is-closed" = true;
           "zen.workspaces.continue-where-left-off" = true;
+          # Open external links as normal tabs, not in a Glance popup.
+          "zen.glance.open-essential-external-links" = false;
           "reader.parse-on-load.enabled" = false;
 
           # AI and suggestions
